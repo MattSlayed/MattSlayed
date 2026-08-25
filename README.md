@@ -107,23 +107,6 @@ KPI tracking and recommendations.
 
 ---
 
-## What I have not done
-
-The three-tier framework is only worth anything if it cuts both ways, so:
-
-- **No machine-learning models.** I have not trained, tuned or deployed one. Apriori association
-  rule mining is data mining, not supervised learning, and I will not stretch it.
-- **No NLP pipelines.** The systems above call an API. I have not implemented tokenisation, entity
-  extraction or sentiment analysis myself.
-- **No predictive analytics or forecasting.** The dashboards report what happened.
-- **No MLOps.** No model monitoring, no A/B testing, no ML pipeline management.
-
-If a role needs those, I am not yet your candidate. If a role needs someone who can sit with
-operations people, work out what the system actually has to do, and then build it — that I can
-evidence.
-
----
-
 ## Skills
 
 **AI & integration** — Claude API · Anthropic Messages API · Model Context Protocol (MCP) ·
@@ -146,7 +129,6 @@ dashboard design
 
 ## Writing
 
-- **The Honest AI Resume** — a three-tier framework for claiming AI experience, applied to myself first
 - **Workshop Intelligence** — a gated, 11-step AI workflow for high-stakes reporting
 - **Building a Central Intelligence System with the Claude API and MCP**
 - **The Data-Foundation Myth** — why most enterprise AI stalls before it starts
@@ -167,7 +149,7 @@ Wits Crucible venture programme — **University of the Witwatersrand**
 
 ## What I'm looking for
 
-**Solutions engineering, technical pre-sales, or integration work at an API-first product company.**
+**AI/Solutions engineering, technical pre-sales, or integrating AI systems with legacy systems.**
 The part of the job I want is the part where someone brings a messy environment and a deadline, and
 the work is to find out what they actually need, build a proof of concept that proves it, and get
 them to a working go-live. I have been doing that as a consultant, one client at a time. I would
