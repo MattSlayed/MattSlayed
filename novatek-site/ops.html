@@ -469,6 +469,124 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
 @media (max-width: 30rem) {
   .brief-tabs, .foot-grid, .plate-key { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ===== v2: pushed towards a near-future tactical HUD. Genre conventions only. ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+:root { --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2393c5fd' stroke-opacity='.1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%2393c5fd' stroke-opacity='.05'/%3E%3C/svg%3E"); --glow: 0 0 22px rgba(59, 130, 246, 0.55); }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 28; background: repeating-linear-gradient(0deg, rgba(255,255,255,0.028) 0 1px, transparent 1px 3px); }
+.dark { background-image: var(--hex); background-size: 56px 100px; }
+.dark.alt { background-color: #0c1b31; }
+h1, h2 { text-shadow: var(--glow); }
+section[id] { scroll-margin-top: 8rem; }
+.section { position: relative; }
+.section::after { content: ""; position: absolute; top: -1px; left: 0; width: min(20rem, 45%); height: 7px; background: repeating-linear-gradient(135deg, var(--cobalt) 0 7px, transparent 7px 14px); clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+.section-head > .mono { font-size: 0.875rem; }
+.section-head > .mono::before { content: "[ "; } .section-head > .mono::after { content: " ]"; }
+.btn-grad:hover, .btn-white:hover { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.75)); }
+.map svg, .plate svg { cursor: crosshair; }
+
+/* Compass tape: where you are in the briefing */
+.site-header::after { display: none; }
+.tape { position: relative; height: 1.5rem; overflow: hidden; border-top: 1px solid var(--line-soft); background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 20px) left bottom / 100% 5px no-repeat, rgba(10, 23, 42, 0.6); color: var(--slate-300); font-size: 0.625rem; }
+.tape-track { position: absolute; left: 50%; top: 0; height: 100%; white-space: nowrap; will-change: transform; }
+.tape-track span { position: absolute; top: 0.3rem; transform: translateX(-50%); }
+.tape-track span.on { color: var(--white); }
+.tape-caret { position: absolute; left: 50%; bottom: 0; width: 0; height: 0; margin-left: -5px; border: 5px solid transparent; border-bottom-color: var(--cobalt-300); }
+.tape::before, .tape::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; z-index: 1; pointer-events: none; }
+.tape::before { left: 0; background: linear-gradient(90deg, var(--navy-900), transparent); } .tape::after { right: 0; background: linear-gradient(270deg, var(--navy-900), transparent); }
+
+/* Viewport HUD chrome */
+.hud { position: fixed; inset: 6.4rem 0.6rem 0.6rem 0.6rem; z-index: 27; pointer-events: none; display: none; color: var(--cobalt-300); font-size: 0.625rem; }
+.hud .c { position: absolute; width: 22px; height: 22px; border: 0 solid var(--cobalt-300); opacity: 0.8; }
+.hud .tl { left: 0; top: 0; border-top-width: 2px; border-left-width: 2px; } .hud .tr { right: 0; top: 0; border-top-width: 2px; border-right-width: 2px; }
+.hud .bl { left: 0; bottom: 0; border-bottom-width: 2px; border-left-width: 2px; } .hud .br { right: 0; bottom: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.hud p { position: absolute; bottom: 0.45rem; margin: 0; padding: 0.25rem 0.5rem; background: rgba(10, 23, 42, 0.88); border: 1px solid var(--line-soft); display: flex; gap: 1rem; }
+.hud-l { left: 0.6rem; } .hud-r { right: 0.6rem; }
+@media (min-width: 64rem) { .hud { display: block; } }
+
+/* Event feed */
+.feed { position: fixed; right: 1.2rem; bottom: 3.2rem; z-index: 29; display: grid; gap: 0.4rem; justify-items: end; pointer-events: none; font-size: 0.6875rem; }
+.feed div { padding: 0.45rem 0.7rem; background: rgba(10, 23, 42, 0.95); border: 1px solid var(--line); border-left: 3px solid var(--cobalt-300); color: var(--white); clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); animation: feed-in 240ms var(--ease) both; max-width: min(26rem, 80vw); }
+.feed div.attn { border-left-color: var(--attn); } .feed div.block { border-left-color: var(--block); }
+@keyframes feed-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+/* Hero: dark ground, gradient slab, boot lines */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 56%; background: var(--grad); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+.hero::after { content: ""; position: absolute; top: 0; bottom: 0; right: 56%; width: 9%; margin-right: -9.2%; background: repeating-linear-gradient(135deg, rgba(147,197,253,0.5) 0 2px, transparent 2px 12px); clip-path: polygon(calc(22% * 6.2) 0, 100% 0, calc(100% - 22% * 6.2) 100%, 0 100%); opacity: 0.5; }
+.hero > .wrap { position: relative; z-index: 1; }
+.boot { display: grid; gap: 0.2rem; margin-bottom: 1.25rem; color: var(--cobalt-300); }
+.boot li { white-space: nowrap; overflow: hidden; animation: type-on 0.55s steps(30, end) both; }
+.boot li::before { content: "> "; color: var(--white); }
+.boot li:nth-child(2) { animation-delay: 0.5s; } .boot li:nth-child(3) { animation-delay: 1s; }
+@keyframes type-on { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.hero .eyebrow { color: var(--white); }
+.hero h1 { margin-top: 0.9rem; animation: glitch 0.4s steps(2, jump-none) 1.55s 1 both; }
+@keyframes glitch { 0% { text-shadow: -4px 0 #2563eb, 4px 0 #93c5fd; transform: translateX(3px); } 50% { text-shadow: 3px 0 #2563eb, -3px 0 #93c5fd; transform: translateX(-2px); } 100% { text-shadow: var(--glow); transform: none; } }
+.hero .spec { border-top-color: var(--line); }
+.hero .spec > div + div { border-left-color: var(--line); }
+.plate .sweep { transform-origin: 280px 280px; animation: turn 9s linear infinite; }
+.plate-key button { background: rgba(10, 23, 42, 0.55); }
+
+/* Dark versions of the former light components */
+.cat-list button { background: var(--panel); border-color: var(--line-soft); color: var(--white); }
+.cat-list button .mono { color: var(--cobalt-300); }
+.cat-list button:hover { background: #142a49; }
+.cat-list button[aria-selected="true"] { background: #17325a; border-left-color: var(--cobalt-300); }
+.cat-list button .eq { justify-self: end; color: var(--attn); grid-column: 2; font-size: 0.625rem; }
+.sheet th { color: var(--cobalt-300); } .sheet th, .sheet td { border-top-color: var(--line-soft); }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-top: 1.25rem; }
+.explorer svg { color: var(--cobalt-300); }
+.explorer .ring { fill: #0f2038; } .explorer .ring:hover { fill: #17325a; } .explorer .ring.on { fill: url(#nv-grad); }
+.explorer .rlabel { fill: var(--white); }
+.tabs button { border-color: var(--line); background: var(--panel); color: var(--white); }
+.tabs button:hover { background: #142a49; }
+.tabs button[aria-selected="true"] { background: var(--cobalt); border-color: var(--cobalt); }
+.tags span, .maturity { background: rgba(147, 197, 253, 0.14); color: var(--white); }
+.surface .where { color: var(--slate-300); }
+.surface ul li::before { background: var(--cobalt-300); }
+.demo { border-top-color: var(--line-soft); } .demo a { color: var(--cobalt-300); }
+.faq { background: var(--panel); border-top-color: var(--cobalt-300); }
+.faq details { border-bottom-color: var(--line-soft); }
+.faq summary { color: var(--white); } .faq summary .mono, .faq summary::after { color: var(--cobalt-300); }
+.faq summary:hover { color: var(--cobalt-300); }
+
+/* Loadout */
+.loadout { margin-bottom: 1rem; }
+.loadout > .in { background: #0d1d33; }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.slots li { min-height: 5.25rem; padding: 0.75rem 0.9rem; border: 1px dashed var(--line); display: grid; gap: 0.3rem; align-content: start; }
+.slots li.full { border-style: solid; border-color: var(--cobalt-300); background: rgba(37, 99, 235, 0.16); }
+.slots li .mono { color: var(--cobalt-300); display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+.slots li strong { color: var(--white); font-weight: 600; line-height: 1.3; }
+.slots li .empty { color: var(--slate-300); }
+.slots li button { background: none; border: 1px solid var(--line); color: var(--white); min-width: 1.75rem; min-height: 1.75rem; cursor: pointer; }
+.slots li button:hover { border-color: var(--white); }
+.loadout-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin-top: 1rem; }
+.loadout-actions .hint { margin: 0; flex: 1 1 14rem; }
+.btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+
+/* Operations */
+.brief-tabs button .done { color: var(--slate-300); font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Unit */
+.unit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem; align-items: start; }
+.roster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.roster button { position: relative; text-align: left; padding: 0.9rem; min-height: 9.5rem; background: var(--panel); border: 1px solid var(--line-soft); cursor: pointer; display: grid; gap: 0.5rem; align-content: start; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); transition: background-color 200ms var(--ease), border-color 200ms var(--ease); }
+.roster button:focus-visible { outline-offset: -4px; }
+.roster button:hover { background: #142a49; }
+.roster button[aria-selected="true"] { background: #17325a; border-color: var(--cobalt-300); }
+.roster .badge { width: 3rem; height: 3.4rem; display: grid; place-items: center; background: var(--grad); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); font-family: var(--font-display); color: var(--white); font-size: 0.9375rem; }
+.roster strong { color: var(--white); font-weight: 600; line-height: 1.25; }
+.roster .mono { color: var(--cobalt-300); font-size: 0.625rem; }
+.dossier { display: grid; gap: 0.8rem; align-content: start; min-height: 16rem; }
+.dossier .role { color: var(--cobalt-300); }
+
+@media (max-width: 64rem) { .unit { grid-template-columns: minmax(0, 1fr); } .hero::before { width: 100%; clip-path: polygon(0 52%, 100% 38%, 100% 100%, 0 100%); opacity: 0.55; } .hero::after { display: none; } }
+@media (max-width: 48rem) { .slots { grid-template-columns: minmax(0, 1fr); } .slots li { min-height: 0; } .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tape { display: none; } section[id] { scroll-margin-top: 5rem; } }
+:root[data-motion="off"] body::after { display: none; }
+:root[data-motion="off"] .plate .sweep { display: none; }
+@media (prefers-reduced-motion: reduce) { .plate .sweep { display: none; } }
 </style>
 </head>
 <body>
@@ -502,29 +620,42 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     <nav class="nav" id="site-nav" aria-label="Primary">
       <ul>
         <li><a href="#console">Console</a></li>
-        <li><a href="#services">Services</a></li>
+        <li><a href="#services">Loadout</a></li>
         <li><a href="#platform">Platform</a></li>
         <li><a href="#governance">Governance</a></li>
-        <li><a href="#briefs">Briefs</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#briefs">Operations</a></li>
+        <li><a href="#unit">Unit</a></li>
       </ul>
     </nav>
     <button class="icon-btn mono menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <button class="icon-btn mono" id="cmd-open" type="button" aria-haspopup="dialog">Command <kbd>Ctrl K</kbd></button>
     <a class="btn btn-grad" href="#contact">Book a briefing <span class="arrow" aria-hidden="true">→</span></a>
   </div>
+  <div class="tape mono" aria-hidden="true"><div class="tape-track" id="tape-track"></div><i class="tape-caret"></i></div>
 </header>
+
+<div class="hud mono" aria-hidden="true">
+  <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+  <p class="hud-l" id="hud-sector">SECTOR 00/09 // OVERVIEW</p>
+  <p class="hud-r"><span id="hud-depth">DEPTH 000%</span><span id="hud-sys">MOTION ON // SOUND OFF</span></p>
+</div>
+<div class="feed mono" id="feed" aria-hidden="true"></div>
 
 <nav class="rail mono" aria-label="Sections">
   <ol id="rail"></ol>
 </nav>
 
 <main id="main">
-  <section class="grad hero" id="top" data-rail="00|Overview">
+  <section class="hero dark" id="top" data-rail="00|Overview">
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="mono">00 · Operations intelligence · South Africa</p>
+          <ul class="boot mono" aria-label="Briefing status">
+            <li>Briefing open // Johannesburg</li>
+            <li>Agent access // read-only</li>
+            <li>Human gate // armed on every write</li>
+          </ul>
+          <p class="mono eyebrow">[ 00 ] Operations intelligence // South Africa</p>
           <h1>South Africa’s next industrial era. <span>Human-led. AI-amplified.</span></h1>
           <p class="lede">AI, operations intelligence and reliability engineering for the industries that keep the country running. We work on the systems the plant already owns, hold data in the jurisdiction that governs it, and measure the result against a baseline.</p>
           <div class="cta-row">
@@ -582,15 +713,24 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     </div>
   </section>
 
-  <section class="section light" id="services" aria-labelledby="services-h" data-rail="02|Services">
+  <section class="section dark alt" id="services" aria-labelledby="services-h" data-rail="02|Loadout">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono">02 / What we do</p>
+        <p class="mono">02 / Loadout</p>
         <div>
-          <h2 id="services-h">Six service pillars. Pick one to read its sheet.</h2>
-          <p>We baseline the process first, intervene where the waste actually is, and measure the delta.</p>
+          <h2 id="services-h">Build your loadout. Six capabilities, three slots.</h2>
+          <p>We baseline the process first, intervene where the waste actually is, and measure the delta. Pick up to three capabilities to start the conversation.</p>
         </div>
       </div>
+      <div class="loadout frame hot"><div class="in">
+        <p class="panel-head mono"><span>Your loadout</span><span id="slot-count">0 / 3 equipped</span></p>
+        <ol class="slots" id="slots"></ol>
+        <div class="loadout-actions">
+          <a class="btn btn-white" id="loadout-cta" href="#contact">Request this loadout <span class="arrow" aria-hidden="true">→</span></a>
+          <button class="btn-text" type="button" id="loadout-clear">Clear the loadout</button>
+          <p class="hint" id="loadout-hint" role="status"></p>
+        </div>
+      </div></div>
       <div class="catalogue">
         <div class="cat-list" role="tablist" aria-label="Services" aria-orientation="vertical" id="cat-list"></div>
         <div class="frame"><div class="in sheet" id="sheet" role="tabpanel" tabindex="0"></div></div>
@@ -598,7 +738,7 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     </div>
   </section>
 
-  <section class="section light" id="platform" aria-labelledby="platform-h" data-rail="03|Platform">
+  <section class="section dark alt" id="platform" aria-labelledby="platform-h" data-rail="03|Platform">
     <div class="wrap">
       <div class="section-head">
         <p class="mono">03 / What we build</p>
@@ -688,25 +828,26 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     </div>
   </section>
 
-  <section class="section dark" id="briefs" aria-labelledby="briefs-h" data-rail="06|Briefs">
+  <section class="section dark" id="briefs" aria-labelledby="briefs-h" data-rail="06|Operations">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono">06 / Proven outcomes</p>
+        <p class="mono">06 / Operations</p>
         <div>
-          <h2 id="briefs-h">Four engagement briefs. Situation, method, result.</h2>
+          <h2 id="briefs-h">Four operations, debriefed.</h2>
+          <p>Each one states the situation, the method, the controls and the measured result.</p>
         </div>
       </div>
-      <div class="brief-tabs" role="tablist" aria-label="Engagement briefs" id="brief-tabs"></div>
+      <div class="brief-tabs" role="tablist" aria-label="Operations" id="brief-tabs"></div>
       <div class="frame"><div class="in brief" id="brief" role="tabpanel" tabindex="0"></div></div>
 
       <div class="frame calc"><div class="in">
         <div>
-          <p class="mono" style="color:var(--cobalt-300);margin-bottom:0.75rem">Brief 01, applied to your volume</p>
+          <p class="mono" style="color:var(--cobalt-300);margin-bottom:0.75rem">OP 01, run against your volume</p>
           <label for="docs">Contracts reviewed per year: <output id="docs-out" for="docs">24</output></label>
           <input type="range" id="docs" name="docs" min="1" max="120" step="1" value="24">
           <output class="big" id="saved" for="docs">240–408 h</output>
           <p>returned to your engineers each year.</p>
-          <small>Uses the measured range from brief 01: 15–20 hours per document by hand, 3–5 hours with the AI Contract Analyst and human review. Your documents will differ.</small>
+          <small>Uses the measured range from operation 01: 15–20 hours per document by hand, 3–5 hours with the AI Contract Analyst and human review. Your documents will differ.</small>
         </div>
         <div class="bars">
           <div class="bar-row"><p class="mono"><span>By hand</span><span id="before-h">360–480 h</span></p><div class="bar"><span></span></div></div>
@@ -725,10 +866,25 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     </div>
   </section>
 
-  <section class="section light" id="faq" aria-labelledby="faq-h" data-rail="07|Questions">
+  <section class="section dark alt" id="unit" aria-labelledby="unit-h" data-rail="07|Unit">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono">07 / Common questions</p>
+        <p class="mono">07 / Unit</p>
+        <div>
+          <h2 id="unit-h">Six operators. Select one to open the file.</h2>
+        </div>
+      </div>
+      <div class="unit">
+        <div class="roster" role="tablist" aria-label="Team" id="roster"></div>
+        <div class="frame"><div class="in dossier" id="dossier" role="tabpanel" tabindex="0"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark alt" id="faq" aria-labelledby="faq-h" data-rail="08|Questions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono">08 / Common questions</p>
         <div><h2 id="faq-h">Security, data location, autonomy and scope.</h2></div>
       </div>
       <div class="faq">
@@ -742,10 +898,10 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     </div>
   </section>
 
-  <section class="section grad" id="contact" aria-labelledby="contact-h" data-rail="08|Contact">
+  <section class="section grad" id="contact" aria-labelledby="contact-h" data-rail="09|Contact">
     <div class="wrap contact">
       <div>
-        <p class="mono">08 / Contact</p>
+        <p class="mono">09 / Contact</p>
         <h2 id="contact-h">Bring us the operation, the constraint and the decision.</h2>
         <p class="lede">Tell us what you run, what is holding it back and what you need to decide. We reply within one working day.</p>
         <div class="cta-row">
@@ -772,7 +928,7 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
       </div>
       <nav aria-label="Site">
         <h3>Site</h3>
-        <ul><li><a href="#console">Console</a></li><li><a href="#services">Services</a></li><li><a href="#platform">Platform</a></li><li><a href="#integrations">Connectors</a></li><li><a href="#governance">Governance</a></li><li><a href="#briefs">Briefs</a></li><li><a href="#faq">FAQ</a></li></ul>
+        <ul><li><a href="#console">Console</a></li><li><a href="#services">Loadout</a></li><li><a href="#platform">Platform</a></li><li><a href="#integrations">Connectors</a></li><li><a href="#governance">Governance</a></li><li><a href="#briefs">Operations</a></li><li><a href="#unit">Unit</a></li><li><a href="#faq">FAQ</a></li></ul>
       </nav>
       <nav aria-label="Pages">
         <h3>Pages</h3>
@@ -785,7 +941,8 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
       <div>
         <h3>System</h3>
         <button class="switch mono" type="button" id="motion-toggle" aria-pressed="true"><span>Motion</span><span id="motion-state">On</span></button>
-        <p style="margin-top:0.6rem;font-size:0.875rem">Turn motion off for a still page. Your system’s reduced-motion setting is respected either way.</p>
+        <button class="switch mono" type="button" id="sound-toggle" aria-pressed="false" style="margin-top:0.5rem"><span>Interface sound</span><span id="sound-state">Off</span></button>
+        <p style="margin-top:0.6rem;font-size:0.875rem">Motion off gives a still page with no scan effects. Sound is off unless you turn it on.</p>
       </div>
     </div>
     <p class="legal mono"><span>© 2026 NOVATEK LLC (Pty) Ltd · Reg. 2025/796748/07</span><span>B-BBEE Level 1 · POPIA compliant</span></p>
@@ -881,14 +1038,47 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
   };
   var LORDER = ['surfaces', 'ontology', 'foundations'];
 
+  var TEAM = [
+    ['Matthew Koeberg', 'Founder & Managing Director', 'Executive', ['Agent architecture', 'NEC contracts', 'Process design'], 'Architected and built the platform, and led the anchor engagement with subcontracted delivery support.'],
+    ['Lungile Mginqi', 'Strategy & Governance', 'Advisory', ['Enterprise IT governance', 'Group CIO'], 'Former Group CIO of a JSE-listed energy and chemicals major: more than 30,000 employees across 33 countries. Twelve years at Accenture.'],
+    ['Joseph Koeberg', 'Senior Domain SME', 'Advisory', ['Rotating equipment', 'Plant operations', 'Outages'], 'More than 45 years in engineering and operations, including generation leadership in a national power utility environment.'],
+    ['Thembi Kganane', 'Financial Assurance', 'Delivery', ['CA(SA)', 'IFRS', 'Assurance'], 'CA(SA) and IFRS technical specialist, formerly in a Big Four technical department. MBA (Stellenbosch). Deputy Chairperson, SAICA ITC Exam Committee 2021-2023.'],
+    ['Siyabonga Hlongwane', 'DevOps & Infrastructure', 'Delivery', ['Self-hosting', 'MCP hosting', 'POPIA-aware deployment'], 'Self-hosting, MCP-server and POPIA-aware deployment. HyperionDev Full-Stack; BA, Wits.'],
+    ['Joshua Koeberg', 'Contract Supervisor', 'Delivery', ['Contract execution', 'Compliance oversight'], 'Contract execution and compliance oversight across active NEC engagements.']
+  ];
+
   /* ---------- State (plain JSON, restored across republish) ---------- */
   function fresh() {
     var g = {}; ORDER.forEach(function (k) { g[k] = { step: 'proposed', reviewed: false, asked: false }; });
-    return { asset: 'P-102', gates: g, log: [['', 'Session opened. The agent holds read access only.']], service: 0, brief: 0, layer: 'surfaces', docs: 24, motion: true };
+    return { asset: 'P-102', gates: g, log: [['', 'Session opened. The agent holds read access only.']], service: 0, brief: 0, layer: 'surfaces', docs: 24, motion: true, sound: false, loadout: [], op: 0 };
   }
   var state = fresh();
   function now() { try { return new Date().toLocaleTimeString('en-GB', { hour12: false }); } catch (e) { return ''; } }
   function addLog(t) { state.log.push([now(), t]); if (state.log.length > 40) state.log.shift(); }
+
+  /* ---------- Effects: sound (opt-in), event feed, decode ---------- */
+  var actx = null;
+  function blip(kind) {
+    if (!state.sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var T = { tick: [[880, 0.04, 'square']], equip: [[520, 0.06, 'square'], [780, 0.07, 'square']], ok: [[660, 0.08, 'sine'], [990, 0.12, 'sine']], no: [[150, 0.2, 'sawtooth']] }[kind] || [], t = actx.currentTime;
+      T.forEach(function (n) { var o = actx.createOscillator(), g = actx.createGain(); o.type = n[2]; o.frequency.value = n[0]; g.gain.setValueAtTime(0.035, t); g.gain.exponentialRampToValueAtTime(0.0001, t + n[1]); o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + n[1] + 0.02); t += n[1]; });
+    } catch (e) {}
+  }
+  function feed(text, kind) {
+    var f = $('feed'); if (!f) return; var d = document.createElement('div'); d.textContent = text; if (kind) d.className = kind;
+    f.appendChild(d); while (f.children.length > 3) f.removeChild(f.firstChild);
+    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3600);
+  }
+  var POOL = '0123456789%+RKH/';
+  function decode(el) {
+    var fin = el.getAttribute('data-final'); if (!fin) return; if (!state.motion || reduce) { el.textContent = fin; return; }
+    var i = 0, id = setInterval(function () {
+      i++; var out = ''; for (var k = 0; k < fin.length; k++) out += k < i ? fin[k] : (fin[k] === ' ' ? ' ' : POOL[(k * 7 + i * 3) % POOL.length]);
+      el.textContent = out; if (i >= fin.length) clearInterval(id);
+    }, 45);
+  }
 
   /* ---------- Sector map ---------- */
   function buildMap() {
@@ -960,15 +1150,15 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     if (focusSel) { var f = p.querySelector(focusSel); if (f) f.focus(); }
   }
   function renderConsole(focusSel) { renderMap(); renderAsset(); renderGate(focusSel); }
-  function selectAsset(id) { if (!ASSETS[id]) return; state.asset = id; renderConsole(); }
+  function selectAsset(id) { if (!ASSETS[id]) return; if (id !== state.asset) blip('tick'); state.asset = id; renderConsole(); }
 
   function act(name) {
     var id = state.asset, a = ASSETS[id], g = state.gates[id], focus = null;
-    if (name === 'ask') { g.asked = true; addLog('Read: ' + a.sources.length + ' record' + (a.sources.length > 1 ? 's' : '') + ' on ' + id + '. No write.'); renderAsset(); renderGate(); var b = $('asset-panel').querySelector('.answer'); if (b) b.focus(); return; }
-    if (name === 'review') { g.reviewed = true; addLog('You reviewed the sources for ' + id + '.'); focus = '[data-act="approve"]'; }
-    else if (name === 'approve') { if (!g.reviewed) return; g.step = 'committed'; addLog('WRITE COMMITTED: ' + a.proposal + '. Approved by you. Cites ' + a.sources[a.cite][0] + '.'); focus = '[data-act="again"]'; }
-    else if (name === 'reject') { g.step = 'rejected'; addLog('Rejected by you: ' + a.proposal + '. Nothing written.'); focus = '[data-act="again"]'; }
-    else if (name === 'bypass') { g.step = 'blocked'; addLog('BLOCKED: write attempted on ' + id + ' without approval. Agent credential is read-only.'); focus = '[data-act="bypass"]'; }
+    if (name === 'ask') { blip('tick'); feed('READ // ' + id + ' // ' + a.sources.length + ' RECORDS'); g.asked = true; addLog('Read: ' + a.sources.length + ' record' + (a.sources.length > 1 ? 's' : '') + ' on ' + id + '. No write.'); renderAsset(); renderGate(); var b = $('asset-panel').querySelector('.answer'); if (b) b.focus(); return; }
+    if (name === 'review') { blip('tick'); feed('SOURCES REVIEWED // ' + id); g.reviewed = true; addLog('You reviewed the sources for ' + id + '.'); focus = '[data-act="approve"]'; }
+    else if (name === 'approve') { if (!g.reviewed) return; blip('ok'); feed('WRITE COMMITTED // ' + id); g.step = 'committed'; addLog('WRITE COMMITTED: ' + a.proposal + '. Approved by you. Cites ' + a.sources[a.cite][0] + '.'); focus = '[data-act="again"]'; }
+    else if (name === 'reject') { blip('tick'); feed('REJECTED // ' + id + ' // NOTHING WRITTEN', 'attn'); g.step = 'rejected'; addLog('Rejected by you: ' + a.proposal + '. Nothing written.'); focus = '[data-act="again"]'; }
+    else if (name === 'bypass') { blip('no'); feed('BLOCKED // NO PATH AROUND THE GATE', 'block'); g.step = 'blocked'; addLog('BLOCKED: write attempted on ' + id + ' without approval. Agent credential is read-only.'); focus = '[data-act="bypass"]'; }
     else if (name === 'again') { state.gates[id] = { step: 'proposed', reviewed: false, asked: g.asked }; addLog('Proposal re-opened for ' + id + '.'); focus = '[data-act="review"]'; }
     else return;
     renderConsole(focus);
@@ -977,23 +1167,41 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
   /* ---------- Service catalogue ---------- */
   function pad2(n) { return (n < 9 ? '0' : '') + (n + 1); }
   function renderServices(focus) {
-    $('cat-list').innerHTML = SERVICES.map(function (s, i) { var on = i === state.service; return '<button type="button" role="tab" id="svc-' + i + '" aria-controls="sheet" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-i="' + i + '"><span class="mono">' + pad2(i) + '</span><span>' + esc(s[0]) + '</span></button>'; }).join('');
-    var s = SERVICES[state.service];
+    $('cat-list').innerHTML = SERVICES.map(function (s, i) { var on = i === state.service, eq = state.loadout.indexOf(i) > -1; return '<button type="button" role="tab" id="svc-' + i + '" aria-controls="sheet" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-i="' + i + '"><span class="mono">' + pad2(i) + '</span><span>' + esc(s[0]) + '</span>' + (eq ? '<span class="mono eq">Equipped</span>' : '') + '</button>'; }).join('');
+    var s = SERVICES[state.service], eq = state.loadout.indexOf(state.service) > -1, full = state.loadout.length >= 3;
     $('sheet').setAttribute('aria-labelledby', 'svc-' + state.service);
-    $('sheet').innerHTML = '<p class="panel-head mono"><span>Service sheet ' + pad2(state.service) + '</span><span>Deliverables: ' + s[2].length + '</span></p><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><table><tbody>' +
-      s[2].map(function (d, i) { return '<tr><th scope="row">D-' + pad2(i) + '</th><td>' + esc(d) + '</td></tr>'; }).join('') + '</tbody></table>';
+    $('sheet').innerHTML = '<p class="panel-head mono"><span>Capability sheet ' + pad2(state.service) + '</span><span>Deliverables: ' + s[2].length + '</span></p><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><table><tbody>' +
+      s[2].map(function (d, i) { return '<tr><th scope="row">D-' + pad2(i) + '</th><td>' + esc(d) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<div class="sheet-actions"><button class="btn ' + (eq ? 'btn-line' : 'btn-grad') + '" type="button" id="equip"' + (!eq && full ? ' disabled' : '') + '>' + (eq ? 'Remove from loadout' : 'Equip in loadout') + '</button>' + (!eq && full ? '<span class="hint" style="margin:0">Three slots are full. Remove one first.</span>' : '') + '</div>';
     if (focus) $('svc-' + state.service).focus();
+  }
+  function renderLoadout() {
+    var L = state.loadout, h = '';
+    for (var i = 0; i < 3; i++) {
+      if (L[i] !== undefined) h += '<li class="full"><span class="mono"><span>Slot ' + (i + 1) + ' // ' + pad2(L[i]) + '</span><button type="button" data-rm="' + L[i] + '" aria-label="Remove ' + esc(SERVICES[L[i]][0]) + ' from the loadout">×</button></span><strong>' + esc(SERVICES[L[i]][0]) + '</strong></li>';
+      else h += '<li><span class="mono"><span>Slot ' + (i + 1) + '</span></span><span class="empty">Empty. Equip a capability below.</span></li>';
+    }
+    $('slots').innerHTML = h; $('slot-count').textContent = L.length + ' / 3 equipped';
+    var cta = $('loadout-cta'), names = L.map(function (i) { return SERVICES[i][0]; });
+    if (L.length) { cta.removeAttribute('aria-disabled'); cta.href = 'mailto:info@novatekllc.co.za?subject=' + encodeURIComponent('Briefing request: ' + L.length + ' capabilit' + (L.length > 1 ? 'ies' : 'y')) + '&body=' + encodeURIComponent('We would like a briefing on:\n- ' + names.join('\n- ') + '\n\nOur operation:\nThe constraint:\nThe decision we need to make:\n'); $('loadout-hint').textContent = 'Opens an email to info@novatekllc.co.za listing ' + names.join(', ') + '.'; }
+    else { cta.setAttribute('aria-disabled', 'true'); cta.href = '#services'; $('loadout-hint').textContent = 'Equip at least one capability to request a briefing on it.'; }
+  }
+  function toggleEquip(i) {
+    var at = state.loadout.indexOf(i);
+    if (at > -1) { state.loadout.splice(at, 1); feed('REMOVED // ' + SERVICES[i][0].toUpperCase(), 'attn'); blip('tick'); }
+    else if (state.loadout.length < 3) { state.loadout.push(i); feed('EQUIPPED // ' + SERVICES[i][0].toUpperCase()); blip('equip'); }
+    renderLoadout(); renderServices();
   }
 
   /* ---------- Briefs ---------- */
   function renderBriefs(focus) {
-    $('brief-tabs').innerHTML = BRIEFS.map(function (b, i) { var on = i === state.brief; return '<button type="button" role="tab" id="brief-' + i + '" aria-controls="brief" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-i="' + i + '"><span class="mono">Brief ' + pad2(i) + '</span><strong>' + esc(b.tab) + '</strong></button>'; }).join('');
+    $('brief-tabs').innerHTML = BRIEFS.map(function (b, i) { var on = i === state.brief; return '<button type="button" role="tab" id="brief-' + i + '" aria-controls="brief" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-i="' + i + '"><span class="mono">OP ' + pad2(i) + '</span><strong>' + esc(b.tab) + '</strong><span class="done">Debriefed</span></button>'; }).join('');
     var b = BRIEFS[state.brief];
     $('brief').setAttribute('aria-labelledby', 'brief-' + state.brief);
     $('brief').innerHTML = '<div><p class="mono" style="color:#c7d5ea">' + esc(b.client) + '</p><h3 style="margin-block:0.5rem 1rem">' + esc(b.title) + '</h3><dl>' +
-      [['Situation', b.s], ['Method', b.m], ['Controls', b.c], ['Result', b.r]].map(function (r) { return '<div><dt class="mono">' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></div>' +
-      '<div class="metrics">' + b.k.map(function (k) { return '<div><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></div>'; }).join('') + '</div>';
-    if (focus) $('brief-' + state.brief).focus();
+      [['Situation', b.s], ['Method', b.m], ['Controls', b.c], ['Debrief', b.r]].map(function (r) { return '<div><dt class="mono">' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></div>' +
+      '<div class="metrics">' + b.k.map(function (k) { return '<div><b><span class="sr-only">' + esc(k[0]) + '</span><span aria-hidden="true" class="dec" data-final="' + esc(k[0]) + '">' + esc(k[0]) + '</span></b><span>' + esc(k[1]) + '</span></div>'; }).join('') + '</div>';
+    if (focus) { $('brief-' + state.brief).focus(); $('brief').querySelectorAll('.dec').forEach(decode); blip('tick'); }
   }
   function tabKeys(listId, count, get, set) {
     $(listId).addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) set(+b.getAttribute('data-i'), true); });
@@ -1002,6 +1210,16 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
       if (e.key === 'Home') { e.preventDefault(); set(0, true); } else if (e.key === 'End') { e.preventDefault(); set(count - 1, true); }
       else if (d) { e.preventDefault(); set((get() + d + count) % count, true); }
     });
+  }
+
+  /* ---------- Unit ---------- */
+  function initials(n) { return n.split(' ').map(function (p) { return p[0]; }).join(''); }
+  function renderUnit(focus) {
+    $('roster').innerHTML = TEAM.map(function (t, i) { var on = i === state.op; return '<button type="button" role="tab" id="op-' + i + '" aria-controls="dossier" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-i="' + i + '"><span class="badge" aria-hidden="true">' + initials(t[0]) + '</span><strong>' + esc(t[0]) + '</strong><span class="mono">' + esc(t[2]) + '</span></button>'; }).join('');
+    var t = TEAM[state.op];
+    $('dossier').setAttribute('aria-labelledby', 'op-' + state.op);
+    $('dossier').innerHTML = '<p class="panel-head mono"><span>File ' + pad2(state.op) + ' // ' + esc(t[2]) + '</span><span>' + (state.op + 1) + ' of ' + TEAM.length + '</span></p><h3>' + esc(t[0]) + '</h3><p class="mono role">' + esc(t[1]) + '</p><p>' + esc(t[4]) + '</p><div class="tags mono">' + t[3].map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>';
+    if (focus) { $('op-' + state.op).focus(); blip('tick'); }
   }
 
   /* ---------- Platform layers ---------- */
@@ -1030,8 +1248,12 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
   /* ---------- Motion ---------- */
   function renderMotion() {
     if (state.motion) root.removeAttribute('data-motion'); else root.setAttribute('data-motion', 'off');
-    $('motion-toggle').setAttribute('aria-pressed', String(state.motion)); $('motion-state').textContent = state.motion ? 'On' : 'Off';
+    $('motion-toggle').setAttribute('aria-pressed', String(state.motion)); $('motion-state').textContent = state.motion ? 'On' : 'Off'; hudSys();
   }
+
+  function renderSound() { $('sound-toggle').setAttribute('aria-pressed', String(state.sound)); $('sound-state').textContent = state.sound ? 'On' : 'Off'; hudSys(); }
+  function toggleSound() { state.sound = !state.sound; renderSound(); try { localStorage.setItem('nv-sound', state.sound ? 'on' : 'off'); } catch (e) {} blip('ok'); }
+  function hudSys() { var e = $('hud-sys'); if (e) e.textContent = 'MOTION ' + (state.motion ? 'ON' : 'OFF') + ' // SOUND ' + (state.sound ? 'ON' : 'OFF'); }
 
   /* ---------- Hero figure ---------- */
   function buildPlate() {
@@ -1040,6 +1262,7 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     var o = ['<svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="1">'];
     o.push('<circle cx="280" cy="280" r="240" stroke-opacity="0.75"/><rect x="92" y="92" width="376" height="376" stroke-opacity="0.4"/><circle cx="280" cy="280" r="186" stroke-opacity="0.5" stroke-dasharray="2 6"/>');
     o.push('<line x1="280" y1="14" x2="280" y2="546" stroke-opacity="0.3"/><line x1="14" y1="280" x2="546" y2="280" stroke-opacity="0.3"/>');
+    o.push('<g class="sweep"><path d="M280 280 L280 40 A240 240 0 0 1 400 72.2 Z" fill="#fff" fill-opacity="0.09" stroke="none"/><line x1="280" y1="280" x2="400" y2="72.2" stroke-opacity="0.75"/></g>');
     o.push('<g class="spin">');
     for (var i = 0; i < 180; i++) { var d = i * 2, L = i % 15 === 0 ? 12 : i % 5 === 0 ? 7 : 3, a = pt(240, d), b = pt(240 - L, d); o.push('<line x1="' + n(a[0]) + '" y1="' + n(a[1]) + '" x2="' + n(b[0]) + '" y2="' + n(b[1]) + '" stroke-opacity="' + (L > 3 ? 0.9 : 0.45) + '"/>'); }
     for (var k = 0; k < 12; k++) { var p = pt(258, k * 30); o.push('<text x="' + n(p[0]) + '" y="' + n(p[1] + 3.5) + '" transform="rotate(' + (k * 30) + ' ' + n(p[0]) + ' ' + n(p[1]) + ')" fill="#fff" stroke="none" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9" letter-spacing="1">' + ('00' + k * 30).slice(-3) + '</text>'); }
@@ -1065,14 +1288,21 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
 
   /* ---------- Rail, progress, clock ---------- */
   function buildRail() {
-    var secs = [].slice.call(document.querySelectorAll('[data-rail]'));
-    $('rail').innerHTML = secs.map(function (s) { var p = s.getAttribute('data-rail').split('|'); return '<li><a href="#' + s.id + '" aria-label="' + p[0] + ' ' + p[1] + '"><b>' + p[0] + '</b><span>' + p[1] + '</span></a></li>'; }).join('');
-    var links = [].slice.call(document.querySelectorAll('#rail a, #site-nav a'));
+    var secs = [].slice.call(document.querySelectorAll('[data-rail]')), meta = secs.map(function (x) { return x.getAttribute('data-rail').split('|'); }), STEP = 190;
+    $('rail').innerHTML = secs.map(function (s, i) { return '<li><a href="#' + s.id + '" aria-label="' + meta[i][0] + ' ' + meta[i][1] + '"><b>' + meta[i][0] + '</b><span>' + meta[i][1] + '</span></a></li>'; }).join('');
+    $('tape-track').innerHTML = secs.map(function (s, i) { return '<span style="left:' + (i * STEP) + 'px">' + meta[i][0] + ' ' + meta[i][1].toUpperCase() + '</span>'; }).join('');
+    var links = [].slice.call(document.querySelectorAll('#rail a, #site-nav a')), marks = [].slice.call($('tape-track').children), last = -1;
     function spy() {
-      var y = innerHeight * 0.35, cur = secs[0].id;
-      secs.forEach(function (s) { if (s.getBoundingClientRect().top <= y) cur = s.id; });
-      links.forEach(function (a) { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-      var m = root.scrollHeight - innerHeight; root.style.setProperty('--progress', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0);
+      var y = scrollY + innerHeight * 0.35, tops = secs.map(function (s) { return s.getBoundingClientRect().top + scrollY; }), i = 0;
+      for (var k = 0; k < tops.length; k++) if (tops[k] <= y) i = k;
+      var next = i + 1 < tops.length ? tops[i + 1] : root.scrollHeight, f = i + Math.max(0, Math.min(1, (y - tops[i]) / Math.max(1, next - tops[i])));
+      $('tape-track').style.transform = 'translateX(' + (-f * STEP).toFixed(1) + 'px)';
+      var m = root.scrollHeight - innerHeight, pct = m > 0 ? Math.min(1, scrollY / m) : 0;
+      $('hud-depth').textContent = 'DEPTH ' + ('00' + Math.round(pct * 100)).slice(-3) + '%';
+      if (i !== last) { last = i; var cur = secs[i].id;
+        links.forEach(function (a) { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        marks.forEach(function (e, k) { e.classList.toggle('on', k === i); });
+        $('hud-sector').textContent = 'SECTOR ' + meta[i][0] + '/' + meta[meta.length - 1][0] + ' // ' + meta[i][1].toUpperCase(); }
     }
     addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
   }
@@ -1085,6 +1315,8 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
     CMDS = [].slice.call(document.querySelectorAll('[data-rail]')).map(function (s) { var p = s.getAttribute('data-rail').split('|'); return { label: 'Go to ' + p[1], hint: p[0], run: function () { go(s); } }; });
     ORDER.forEach(function (id) { CMDS.push({ label: 'Console: select ' + id + ' ' + ASSETS[id].name, hint: 'Asset', run: function () { selectAsset(id); go($('console')); } }); });
     CMDS.push({ label: 'Toggle motion', hint: 'System', run: toggleMotion });
+    CMDS.push({ label: 'Toggle interface sound', hint: 'System', run: toggleSound });
+    SERVICES.forEach(function (sv, i) { CMDS.push({ label: 'Loadout: equip or remove ' + sv[0], hint: 'Loadout', run: function () { state.service = i; toggleEquip(i); go($('services')); } }); });
     CMDS.push({ label: 'Reset the console', hint: 'System', run: resetConsole });
     CMDS.push({ label: 'Copy email address', hint: 'Contact', run: copyEmail });
   }
@@ -1110,10 +1342,10 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
       ORDER.forEach(function (k) { var g = f.gates[k]; if (!g || !okStep[g.step]) f.gates[k] = { step: 'proposed', reviewed: false, asked: false }; });
       if (!Array.isArray(f.log)) f.log = fresh().log;
       if (!ASSETS[f.asset]) f.asset = 'P-102'; if (!LAYERS[f.layer]) f.layer = 'surfaces';
-      f.service = Math.min(SERVICES.length - 1, Math.max(0, f.service | 0)); f.brief = Math.min(BRIEFS.length - 1, Math.max(0, f.brief | 0)); f.motion = f.motion !== false; state = f;
-    } else { try { if (localStorage.getItem('nv-motion') === 'off') state.motion = false; } catch (e) {} }
+      f.service = Math.min(SERVICES.length - 1, Math.max(0, f.service | 0)); f.brief = Math.min(BRIEFS.length - 1, Math.max(0, f.brief | 0)); f.motion = f.motion !== false; f.sound = f.sound === true; f.op = Math.min(TEAM.length - 1, Math.max(0, f.op | 0)); f.loadout = (Array.isArray(f.loadout) ? f.loadout : []).filter(function (v, i, arr) { return v === (v | 0) && v >= 0 && v < SERVICES.length && arr.indexOf(v) === i; }).slice(0, 3); state = f;
+    } else { try { if (localStorage.getItem('nv-motion') === 'off') state.motion = false; if (localStorage.getItem('nv-sound') === 'on') state.sound = true; } catch (e) {} }
     buildPlate(); buildMap(); buildRings(); buildRail(); buildCmds();
-    renderConsole(); renderServices(); renderBriefs(); renderLayer(); renderCalc(); renderMotion(); clock(); setInterval(clock, 30000);
+    renderConsole(); renderServices(); renderLoadout(); renderBriefs(); renderUnit(); renderLayer(); renderCalc(); renderMotion(); renderSound(); clock(); setInterval(clock, 30000);
 
     $('map').addEventListener('click', function (e) { var a = e.target.closest('.asset'); if (a) selectAsset(a.getAttribute('data-id')); });
     $('map').addEventListener('keydown', function (e) { var a = e.target.closest('.asset'); if (a && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectAsset(a.getAttribute('data-id')); } });
@@ -1127,6 +1359,12 @@ dialog.cmd::backdrop { background: rgba(5, 12, 24, 0.72); }
       t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); state.layer = LORDER[(i + d + 3) % 3]; renderLayer(true); } });
     });
     $('docs').addEventListener('input', function () { state.docs = +$('docs').value; renderCalc(); });
+    tabKeys('roster', TEAM.length, function () { return state.op; }, function (i, f) { state.op = i; renderUnit(f); });
+    $('sheet').addEventListener('click', function (e) { if (e.target.closest('#equip')) { toggleEquip(state.service); var q = $('equip'); if (q) q.focus(); } });
+    $('slots').addEventListener('click', function (e) { var b = e.target.closest('[data-rm]'); if (b) { toggleEquip(+b.getAttribute('data-rm')); $('loadout-clear').focus(); } });
+    $('loadout-clear').addEventListener('click', function () { state.loadout = []; renderLoadout(); renderServices(); });
+    $('loadout-cta').addEventListener('click', function (e) { if ($('loadout-cta').getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+    $('sound-toggle').addEventListener('click', toggleSound);
     $('motion-toggle').addEventListener('click', toggleMotion);
     $('copy-email').addEventListener('click', copyEmail);
     var mb = $('menu-btn'), nav = $('site-nav');
