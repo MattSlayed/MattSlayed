@@ -655,6 +655,9 @@ button.cite:hover, button.cite:focus-visible { background: var(--cobalt); color:
 .feed { bottom: 2.6rem; }
 @media (min-width: 64rem) { body { padding-bottom: 1.75rem; } .site-footer { padding-bottom: 2rem; } }
 @media (max-width: 80rem) { .hud-bar span:nth-child(2) { display: none; } }
+.stepbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-bottom: 1rem; }
+.stepbar li { padding-top: 0.45rem; border-top: 3px solid var(--line); color: var(--slate-300); font-size: 0.6875rem; letter-spacing: 0.06em; overflow-wrap: anywhere; }
+.stepbar li.on { border-top-color: var(--cobalt-300); color: var(--white); }
 </style>
 </head>
 <body>
@@ -1202,6 +1205,7 @@ button.cite:hover, button.cite:focus-visible { background: var(--cobalt); color:
     var id = state.asset, a = ASSETS[id], g = state.gates[id], G = GATE[g.step], open = g.step === 'proposed' || g.step === 'blocked';
     var log = state.log.map(function (l) { return '<li><time>' + esc(l[0] || '--:--:--') + '</time><span>' + esc(l[1]) + '</span></li>'; }).join('');
     var h = '<p class="panel-head mono"><span>C · Human confirmation gate</span><span>Simulated</span></p>' +
+      '<ol class="stepbar mono" aria-label="Gate progress">' + [['Proposed', true], ['Reviewed', g.reviewed], ['Authorised', g.step === 'committed'], ['Written', g.step === 'committed']].map(function (x) { return '<li' + (x[1] ? ' class="on"' : '') + '>' + x[0] + '<span class="sr-only">' + (x[1] ? ': done' : ': not yet') + '</span></li>'; }).join('') + '</ol>' +
       '<div class="gate-state"><span class="st ' + G[0] + '"><i></i>' + G[1] + '</span><span class="mono" style="color:var(--slate-300)">' + id + '</span></div>' +
       '<div class="proposal"><p class="mono" style="color:var(--cobalt-300)">Proposed write</p><p style="color:#fff;font-weight:600;margin-top:0.25rem">' + esc(a.proposal) + '</p><p style="font-size:0.9375rem;margin-top:0.25rem">Cites ' + citeBtn(a, a.cite) + '</p></div>';
     if (open) {
