@@ -4,530 +4,745 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOVATEK site prototype</title>
-<meta name="claude:search" content="Prototype marketing website for NOVATEK, a South African consultancy building human-gated AI systems for industrial operations. A single scrolling page with a hero, numbered capabilities, integration tiles, governance principles, engagement records, an FAQ accordion and contact details. Ink-on-paper editorial look with hairline rules, monospace indices and a technical drafting diagram.">
-<meta name="description" content="NOVATEK builds human-gated AI systems for industrial operations, engineering contracts and quality management. Built on the systems you already run, with a person on every decision that leaves the building.">
-<meta property="og:title" content="NOVATEK | Human-gated AI for industrial operations">
-<meta property="og:description" content="AI systems for industrial operations, contracts and quality management, built on the systems you already run.">
+<meta name="claude:search" content="Prototype marketing website for NOVATEK, a South African operations-intelligence company for industrial enterprises, drawn as a Da Vinci style engineering blueprint. A single scrolling page with a constructed N-mark figure, numbered services, an interactive platform diagram, a human confirmation gate you can try, a contract review calculator, case-study outcomes, an FAQ accordion and contact details. White line work on a navy-to-cobalt gradient, with ruled paper sections and handwritten margin notes.">
+<meta name="description" content="Operations intelligence for mid-market industrial enterprises in regulated, resource-driven economies: power generation, heavy engineering, mining services and fabrication. Based in Johannesburg. POPIA-native, B-BBEE Level 1.">
+<meta name="theme-color" content="#1e3a5f">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="NOVATEK">
+<meta property="og:title" content="NOVATEK - The Next Industrial Era. Human-led, AI-amplified.">
+<meta property="og:description" content="Operations intelligence for mid-market industrial enterprises in regulated, resource-driven economies: power generation, heavy engineering, mining services and fabrication. Based in Johannesburg. POPIA-native, B-BBEE Level 1.">
 <meta property="og:url" content="https://www.novatekllc.co.za/">
+<meta property="og:locale" content="en_ZA">
 <link rel="canonical" href="https://www.novatekllc.co.za/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=IM+Fell+English:ital@0;1&family=Martian+Mono:wdth,wght@75,400..600&family=Michroma&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "NOVATEK",
-  "url": "https://www.novatekllc.co.za/",
-  "email": "matthew@novatekllc.co.za",
-  "description": "Human-gated AI systems for industrial operations, engineering contracts and quality management.",
-  "address": { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressCountry": "ZA" },
-  "areaServed": "ZA"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Where does our data go?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Your data stays in the systems that already hold it. We read from them through their APIs, send only the fields a task needs to the model, and write results back to a store you control. Model processing runs on the Anthropic API, which is hosted outside South Africa. Where that is not acceptable for a class of data, we scope it out or redact it before the call. The data flow is documented and agreed before build starts." } },
-    { "@type": "Question", "name": "Does the AI act on its own?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Models draft, extract and classify. A named person approves anything that leaves your organisation or changes a record of consequence. In our workshop system, three human sign-offs sit between the model and the report a client receives." } },
-    { "@type": "Question", "name": "Do we have to replace our existing systems?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. We build on Microsoft 365, Excel, SQL databases, Notion and REST APIs as they stand. If a system has no API, we work from its exports." } },
-    { "@type": "Question", "name": "How is POPIA handled?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We design to POPIA's conditions: a stated purpose for each data flow, the minimum necessary fields, access logging, and an operator agreement where we process personal information on your behalf. We are not a law firm. Your information officer signs off the design." } },
-    { "@type": "Question", "name": "What does a first engagement look like?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A scoped discovery: stakeholder interviews, a process model and a written specification, followed by a proof of concept on your real data. You decide on a full build after you have seen it work." } },
-    { "@type": "Question", "name": "Which models do you use?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We build mainly on the Anthropic Claude API and have shipped Google Cloud Vision for image inspection. The model used for each task is recorded in the specification, so it can be changed without rebuilding the workflow." } },
-    { "@type": "Question", "name": "How do we know it worked?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We agree the measures in the specification before build: volumes handled, turnaround time, and error or rework rates. We report against them, and we say plainly when a system is offline or still in build." } }
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://www.novatekllc.co.za/#organization",
+      "name": "NOVATEK",
+      "legalName": "NOVATEK LLC (Pty) Ltd",
+      "identifier": "2025/796748/07",
+      "url": "https://www.novatekllc.co.za/",
+      "email": "info@novatekllc.co.za",
+      "slogan": "Intelligent Solutions",
+      "address": { "@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA" },
+      "areaServed": [{ "@type": "Country", "name": "South Africa" }, { "@type": "Country", "name": "Botswana" }]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.novatekllc.co.za/#faq",
+      "mainEntity": [
+        {"@type": "Question", "name": "What does NOVATEK do?", "acceptedAnswer": {"@type": "Answer", "text": "NOVATEK builds operations intelligence for mid-market industrial enterprises in regulated, resource-driven economies: power generation, heavy engineering, mining services and fabrication. We turn fragmented operational knowledge into measurable institutional intelligence, and the platform is built to hold data in the jurisdiction that governs it. Based in Johannesburg; POPIA-native and B-BBEE Level 1."}},
+        {"@type": "Question", "name": "Who does NOVATEK serve?", "acceptedAnswer": {"@type": "Answer", "text": "Industrial enterprises of roughly 50 to 500 employees with small in-house IT teams: valves, pumps, fabrication, mining services and construction, plus power generation and energy-transition work. Cross-border delivery is proven rather than theoretical, from an active Botswana engagement, and the architecture is per-jurisdiction by design, so the same system fits any market that governs where its data lives and how much of its content must be local. We also serve B-BBEE-conscious procurement across government, SOEs and large enterprise."}},
+        {"@type": "Question", "name": "Where is our data stored, and does any of it leave the country?", "acceptedAnswer": {"@type": "Answer", "text": "Data is held in the jurisdiction that governs it. For South African clients that means stored in South Africa on in-country infrastructure, with routine processing in-region. You remain the data owner; we operate as a processor. Role-based access control and encryption are standard, with mTLS between services and a full audit trail on every tool call. Some frontier AI models are not yet hosted in every jurisdiction we work in. Where a workload requires one, that cross-border processing is disclosed explicitly and scoped in writing before it runs. We do not obscure it."}},
+        {"@type": "Question", "name": "Does the AI make decisions automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every write action passes through a mandatory human confirmation gate, so no black-box AI acts on your behalf. Reads traverse freely; writes always require human consent. Human review is also mandatory on all AI-generated contract analysis."}},
+        {"@type": "Question", "name": "What is NOVAFLOW, and why does a software company run a pump division?", "acceptedAnswer": {"@type": "Answer", "text": "NOVAFLOW is NOVATEK’s flow-assets division: brand-agnostic service, repair, reliability and spares for pumps and valves, with an agentic AI layer built in. It exists because our software is only as defensible as the industrial record it is correct about, and that record is earned in the workshop rather than licensed. It is an internal division, not a separate company or joint venture, and it is self-funded. It holds no equipment distributorship or agency, does not import or stock equipment, and does not compete with the clients it serves."}},
+        {"@type": "Question", "name": "What technology does NOVATEK build on?", "acceptedAnswer": {"@type": "Answer", "text": "We commit to behaviour rather than to a vendor. The ontology of the operation is held as a property graph; retrieval traverses that structure before any text is read; a constellation of agents plans, retrieves and proposes, and none of them commits; and every source system is reached through its own scoped connector rather than one master key. Every inference carries a citation chain back to an authoritative source record, and every write passes a human confirmation gate. The components underneath are deliberately replaceable, and naming one of them as the identity of the product would be a mistake."}}
+      ]
+    }
   ]
 }
 </script>
 
 <style>
-/* Layout idea: a drafting sheet. 12-column grid, hairline rules, mono indices in the
-   left margin, one ink-blue accent, charcoal bands for rhythm. */
+/* Layout idea: the signature navy-to-cobalt gradient carries the hero, the governance band
+   and the contact band; everything between is white, hairline-ruled and indexed in mono.
+   Single light theme by brand rule. Tokens mirror tailwind.config.ts in novatek-website. */
 :root {
-  --paper: #ECEDEA;
-  --surface: #F5F5F2;
-  --ink: #14181D;
-  --muted: #555D67;
-  --rule: #C2C5C4;
-  --accent: #1D4FA3;
-  --band: #151A20;
-  --band-ink: #E7E9E8;
-  --band-muted: #9AA3AD;
-  --band-rule: #333B45;
-  --band-accent: #8DB0EC;
+  --navy: #1e3a5f;
+  --navy-dark: #152c4a;
+  --navy-900: #0a172a;
+  --cobalt: #2563eb;
+  --cobalt-light: #3b82f6;
+  --cobalt-50: #eff6ff;
+  --cobalt-200: #bfdbfe;
+  --charcoal: #334155;
+  --slate: #64748b;
+  --grey-light: #f1f5f9;
+  --rule: #e2e8f0;
+  --white: #ffffff;
+  --amber: #d97706;
 
-  --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --grad-hero: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  --grad-navy: linear-gradient(135deg, #1e3a5f 0%, #152c4a 100%);
+  --dots: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
 
-  --step--1: 0.8125rem;
-  --step-0: 1rem;
-  --step-1: 1.1875rem;
-  --step-2: 1.5rem;
-  --step-3: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
-  --step-4: clamp(2.5rem, 1.2rem + 5.4vw, 5rem);
+  --font-display: "Michroma", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Martian Mono", "Cascadia Code", Consolas, monospace;
 
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --max: 82rem;
-  --section-y: clamp(3.5rem, 8vw, 6.5rem);
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Michroma runs wide, so display sizes sit below a normal grotesque's. */
+  --fs-display: clamp(1.75rem, 1.2rem + 2.3vw, 3.25rem);
+  --fs-h2: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+  --fs-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --fs-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --fs-micro: 0.75rem;
+
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --max: 82.5rem;
+  --section-y: clamp(3.5rem, 7vw, 6rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0F1317; --surface: #151A20; --ink: #E7E9E8; --muted: #9AA3AD;
-    --rule: #2D343D; --accent: #8DB0EC;
-    --band: #1A2028; --band-ink: #E7E9E8; --band-muted: #9AA3AD;
-    --band-rule: #37414D; --band-accent: #8DB0EC;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0F1317; --surface: #151A20; --ink: #E7E9E8; --muted: #9AA3AD;
-  --rule: #2D343D; --accent: #8DB0EC;
-  --band: #1A2028; --band-ink: #E7E9E8; --band-muted: #9AA3AD;
-  --band-rule: #37414D; --band-accent: #8DB0EC;
-  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6;
-}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--white); color: var(--charcoal); font-family: var(--font-body); font-size: 1rem; line-height: 1.6; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-section[id], footer[id] { scroll-margin-top: 4.5rem; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; color: var(--navy); text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-radius: 4px; }
+.on-dark :focus-visible { outline-color: var(--white); }
+::selection { background: var(--cobalt); color: var(--white); }
+section[id] { scroll-margin-top: 4.75rem; }
 
 .wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
-.mono { font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.04em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
-.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--ink); color: var(--paper); padding: 0.5rem 0.75rem; z-index: 20; }
+.mono { font-family: var(--font-mono); font-size: var(--fs-micro); line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; font-variant-numeric: tabular-nums; }
+.grad-text { background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.skip { position: absolute; left: var(--gutter); top: -4rem; background: var(--navy); color: var(--white); padding: 0.5rem 0.75rem; z-index: 30; border-radius: 4px; }
 .skip:focus { top: 0.5rem; }
 
+/* Logo */
+.logo { display: inline-flex; align-items: center; gap: 0.625rem; text-decoration: none; font-weight: 700; font-size: 1.125rem; letter-spacing: 0.08em; color: var(--navy); }
+.logo svg { width: 2.25rem; height: auto; flex: none; }
+.logo b { font-weight: 700; color: var(--cobalt); }
+.logo.white, .logo.white b { color: var(--white); }
+
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--rule); }
-.site-header .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 3.75rem; }
-.wordmark { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: 1.125rem; letter-spacing: 0.14em; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
-.wordmark i { width: 0.6rem; height: 0.6rem; background: var(--accent); display: block; }
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--grad-hero); }
+.site-header .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 4.25rem; }
 .nav { margin-left: auto; }
 .nav ul { display: flex; gap: 1.75rem; }
-.nav a { text-decoration: none; color: var(--muted); padding-block: 0.4rem; border-bottom: 1px solid transparent; transition: color 160ms var(--ease), border-color 160ms var(--ease); }
-.nav a:hover { color: var(--ink); border-color: var(--ink); }
-.menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--rule); color: var(--ink); padding: 0.5rem 0.75rem; cursor: pointer; }
+.nav a { text-decoration: none; font-weight: 500; font-size: 0.9375rem; color: var(--charcoal); padding-block: 0.5rem; background: linear-gradient(var(--cobalt), var(--cobalt)) left bottom / 0 2px no-repeat; transition: background-size 220ms var(--ease), color 220ms var(--ease); }
+.nav a:hover { color: var(--navy); background-size: 100% 2px; }
+.menu-btn { display: none; margin-left: auto; background: var(--white); border: 1px solid var(--rule); color: var(--navy); padding: 0.6rem 0.8rem; border-radius: 6px; cursor: pointer; }
 
-.btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.15rem; border: 1px solid var(--ink); text-decoration: none; font-weight: 500; line-height: 1.2; transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease); }
-.btn-primary { background: var(--ink); color: var(--paper); }
-.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
-.btn-ghost:hover { background: var(--ink); color: var(--paper); }
-.btn .arrow { font-family: var(--font-mono); transition: transform 180ms var(--ease); }
+.btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.3rem; border-radius: 6px; border: 1px solid transparent; text-decoration: none; font: inherit; font-weight: 600; line-height: 1.2; cursor: pointer; transition: box-shadow 220ms var(--ease), background-color 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease); }
+.btn .arrow { transition: transform 220ms var(--ease); }
 .btn:hover .arrow { transform: translateX(3px); }
-.site-header .btn { padding: 0.55rem 0.9rem; font-size: 0.9375rem; }
+.btn-grad { background: var(--grad-hero); color: var(--white); }
+.btn-grad:hover { box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3); transform: translateY(-1px); }
+.btn-white { background: var(--white); color: var(--navy); }
+.btn-white:hover { box-shadow: 0 8px 24px rgba(10, 23, 42, 0.3); transform: translateY(-1px); }
+.btn-outline { border-color: rgba(255, 255, 255, 0.45); color: var(--white); background: transparent; }
+.btn-outline:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--white); }
+.site-header .btn { padding: 0.6rem 1rem; font-size: 0.9375rem; }
+
+/* Gradient bands */
+.band { position: relative; overflow: hidden; color: var(--white); background: var(--grad-hero); }
+.band.navy { background: var(--grad-navy); }
+.band::before { content: ""; position: absolute; inset: 0; background-image: var(--dots); background-size: 24px 24px; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
+.band > .wrap { position: relative; }
+.band h1, .band h2, .band h3 { color: var(--white); }
+.band .mono { color: var(--cobalt-200); }
 
 /* Hero */
-.hero { border-bottom: 1px solid var(--rule); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); }
-.eyebrow { color: var(--muted); display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem; }
-.eyebrow::before { content: ""; width: 2rem; height: 1px; background: var(--accent); }
-h1 { font-family: var(--font-display); font-stretch: 78%; font-weight: 800; font-size: var(--step-4); line-height: 0.98; letter-spacing: -0.015em; text-wrap: balance; text-transform: uppercase; }
-h1 em { font-style: normal; color: var(--accent); }
-.lede { font-size: var(--step-1); line-height: 1.55; max-width: 36rem; margin-top: 1.75rem; color: var(--ink); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem); }
+.hero-mark { position: absolute; right: -4rem; top: 50%; width: min(46rem, 70vw); transform: translateY(-50%); opacity: 0.09; pointer-events: none; }
+.hero-mark svg { width: 100%; height: auto; display: block; }
+h1 { font-size: var(--fs-display); line-height: 1.18; letter-spacing: -0.01em; margin-top: 1.25rem; }
+h1 span { display: block; color: var(--cobalt-200); }
+.lede { font-size: var(--fs-lg); line-height: 1.6; max-width: 36rem; margin-top: 1.5rem; color: rgba(255, 255, 255, 0.92); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-.plate { color: var(--ink); }
-.plate svg { width: 100%; height: auto; display: block; }
-.plate figcaption { color: var(--muted); margin-top: 0.75rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.plate .spin { transform-origin: 260px 262px; animation: turn 300s linear infinite; }
-@keyframes turn { to { transform: rotate(360deg); } }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.chips li { padding: 0.45rem 0.85rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); color: var(--white); letter-spacing: 0.06em; text-transform: none; }
+.chips li:first-child { background: var(--white); color: var(--navy); border-color: var(--white); }
 
-.spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
-.spec > div { padding: 1.25rem 1.25rem 1.5rem 0; }
-.spec > div + div { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
-.spec dt { color: var(--accent); margin-bottom: 0.5rem; }
-.spec dd { font-size: 0.9375rem; line-height: 1.5; }
+.stack { background: rgba(10, 23, 42, 0.32); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 10px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 1.5rem; }
+.stack > .mono { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.stack ol { display: grid; }
+.stack li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.25rem 1rem; padding-block: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.stack li .mono { padding-top: 0.25rem; }
+.stack li strong { font-weight: 600; }
+.stack li p { grid-column: 2; color: rgba(255, 255, 255, 0.78); font-size: 0.9375rem; line-height: 1.5; }
+.stack .tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem; }
+.stack .tags span { padding: 0.3rem 0.65rem; border-radius: 4px; background: rgba(255, 255, 255, 0.14); letter-spacing: 0.08em; color: var(--white); }
+.stack figcaption { padding-top: 1rem; font-size: 0.9375rem; color: rgba(255, 255, 255, 0.85); }
+
+.spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.spec > div { padding: 1.4rem 1.5rem 1.75rem 0; }
+.spec > div + div { border-left: 1px solid rgba(255, 255, 255, 0.22); padding-left: 1.5rem; }
+.spec dt { margin-bottom: 0.5rem; color: var(--white); display: flex; gap: 0.6rem; align-items: center; }
+.spec dt::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--cobalt-200); }
+.spec dd { font-size: 0.9375rem; line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
 
 /* Section scaffolding */
-.section { padding-block: var(--section-y); border-bottom: 1px solid var(--rule); }
-.section-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.section-head .mono { color: var(--muted); padding-top: 0.6rem; }
-.section-head .mono b { color: var(--accent); font-weight: 500; }
-h2 { font-family: var(--font-display); font-stretch: 85%; font-weight: 750; font-size: var(--step-3); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; max-width: 24ch; }
-.section-head p { margin-top: 1rem; max-width: 60ch; color: var(--muted); }
-h3 { font-family: var(--font-display); font-stretch: 92%; font-weight: 700; font-size: var(--step-2); line-height: 1.15; text-wrap: balance; }
+.section { padding-block: var(--section-y); }
+.section.tint { background: var(--grey-light); }
+.section-head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.section-head > .mono { color: var(--cobalt); padding-top: 0.55rem; }
+h2 { font-size: var(--fs-h2); line-height: 1.25; max-width: 30ch; }
+.section-head p { margin-top: 1rem; max-width: 62ch; font-size: var(--fs-lg); color: var(--charcoal); }
+.band .section-head > .mono { color: var(--cobalt-200); }
+.band .section-head p { color: rgba(255, 255, 255, 0.86); }
+h3 { font-size: var(--fs-h3); line-height: 1.3; }
 
-/* Capabilities matrix */
-.matrix { border-top: 1px solid var(--ink); }
-.matrix > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr); gap: 1.5rem; padding-block: 1.75rem; border-bottom: 1px solid var(--rule); transition: background 200ms var(--ease); }
-.matrix > li:hover { background: var(--surface); }
-.matrix .idx { color: var(--accent); padding-top: 0.45rem; }
-.matrix p { max-width: 44ch; }
-.matrix ul { display: grid; gap: 0.4rem; color: var(--muted); font-size: 0.9375rem; }
-.matrix ul li { padding-left: 1rem; position: relative; }
-.matrix ul li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.4rem; height: 1px; background: var(--ink); }
+/* Services matrix */
+.matrix { border-top: 2px solid var(--navy); }
+.matrix > li { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--rule); }
+.matrix > li::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--grad-hero); transition: width 420ms var(--ease); }
+.matrix > li:hover::before { width: 100%; }
+.matrix .idx { color: var(--cobalt); padding-top: 0.4rem; }
+.matrix p { max-width: 52ch; }
+.matrix ul { display: grid; gap: 0.5rem; align-content: start; font-size: 0.9375rem; }
+.matrix ul li { padding-left: 1.1rem; position: relative; }
+.matrix ul li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--grad-hero); }
+
+/* Platform */
+.sequence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.sequence li { background: var(--white); padding: 1.5rem; display: grid; gap: 0.6rem; align-content: start; }
+.sequence .mono { color: var(--cobalt); }
+.surfaces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.surface { background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 1.75rem; display: grid; gap: 0.9rem; align-content: start; border-top: 3px solid transparent; background-image: linear-gradient(var(--white), var(--white)), var(--grad-hero); background-origin: border-box; background-clip: padding-box, border-box; }
+.surface header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; }
+.surface .where { color: var(--slate); }
+.maturity { display: inline-block; padding: 0.35rem 0.6rem; border-radius: 4px; background: var(--cobalt-50); color: var(--navy); letter-spacing: 0.06em; justify-self: start; }
+.surface ul { display: grid; gap: 0.4rem; font-size: 0.9375rem; }
+.surface ul li { padding-left: 1.1rem; position: relative; }
+.surface ul li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--cobalt); }
+.demo { border-top: 1px solid var(--rule); padding-top: 0.9rem; font-size: 0.9375rem; }
+.demo a { color: var(--cobalt); font-weight: 600; text-underline-offset: 0.2em; }
 
 /* Integration tiles */
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-.tiles > li { background: var(--paper); padding: 1.25rem 1.25rem 1.5rem; display: grid; gap: 0.6rem; align-content: start; min-height: 10.5rem; transition: background 200ms var(--ease); }
-.tiles > li:hover { background: var(--surface); }
-.tiles .mono { color: var(--muted); display: flex; justify-content: space-between; gap: 0.5rem; }
-.tiles .mono span:last-child { color: var(--accent); }
-.tiles strong { font-family: var(--font-display); font-stretch: 92%; font-weight: 700; font-size: var(--step-1); line-height: 1.2; }
-.tiles p { font-size: 0.9375rem; color: var(--muted); line-height: 1.5; }
-.note { margin-top: 1.25rem; color: var(--muted); font-size: 0.9375rem; max-width: 70ch; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.tiles > li { background: var(--white); padding: 1.4rem 1.4rem 1.6rem; display: grid; gap: 0.6rem; align-content: start; min-height: 9rem; transition: background-color 220ms var(--ease); }
+.tiles > li:hover { background: var(--cobalt-50); }
+.tiles .mono { color: var(--cobalt); }
+.tiles strong { font-family: var(--font-display); font-weight: 400; font-size: 1rem; color: var(--navy); line-height: 1.3; }
+.tiles p { font-size: 0.9375rem; line-height: 1.5; }
+.quote { margin-top: 2rem; padding-left: 1.25rem; border-left: 3px solid var(--cobalt); max-width: 60ch; font-size: var(--fs-lg); color: var(--navy); }
 
-/* Governance band */
-.band { background: var(--band); color: var(--band-ink); border-bottom: 1px solid var(--band-rule); }
-.band .section-head .mono, .band .section-head p { color: var(--band-muted); }
-.band .section-head .mono b { color: var(--band-accent); }
-.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--band-rule); }
-.principles > li { padding: 1.75rem 2rem 2rem 0; border-bottom: 1px solid var(--band-rule); display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.5rem 1rem; }
-.principles > li:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--band-rule); }
-.principles .mono { color: var(--band-accent); padding-top: 0.5rem; }
-.principles p { grid-column: 2; color: var(--band-muted); max-width: 46ch; }
+/* Governance */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, 0.22); }
+.principles > li { padding: 1.75rem 1.75rem 2rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); display: grid; gap: 0.6rem; align-content: start; }
+.principles > li:not(:nth-child(3n+1)) { padding-left: 1.75rem; border-left: 1px solid rgba(255, 255, 255, 0.22); }
+.principles p { color: rgba(255, 255, 255, 0.82); font-size: 0.9375rem; }
+.gate { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.5rem; align-items: start; }
+.gate-card { background: var(--grad-hero); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px; padding: 1.5rem 1.75rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.gate-card p { font-size: 0.9375rem; color: rgba(255, 255, 255, 0.9); margin-top: 0.4rem; }
 
-/* Proof */
-.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--ink); margin-bottom: 2.5rem; }
-.figures > div { padding: 1.5rem 1.25rem 1.5rem 0; }
-.figures > div + div { border-left: 1px solid var(--rule); padding-left: 1.25rem; }
-.figures b { display: block; font-family: var(--font-display); font-stretch: 75%; font-weight: 800; font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem); line-height: 1; font-variant-numeric: tabular-nums; }
-.figures span { display: block; margin-top: 0.6rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.45; max-width: 24ch; }
-.table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; min-width: 44rem; }
-th, td { text-align: left; vertical-align: top; padding: 1rem 1.25rem 1rem 0; border-bottom: 1px solid var(--rule); }
-thead th { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
-tbody th { font-weight: 600; }
-tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; }
-td.mono { color: var(--accent); white-space: nowrap; }
-.status { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
-.status::before { content: ""; width: 0.5rem; height: 0.5rem; border: 1px solid var(--ink); }
-.status.on::before { background: var(--accent); border-color: var(--accent); }
-.status.done::before { background: var(--ink); }
-.standards { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.5rem; align-items: baseline; }
-.standards > .mono { color: var(--muted); }
-.standards ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.standards li { border: 1px solid var(--rule); padding: 0.4rem 0.7rem; }
+/* Outcomes */
+.cases { border-top: 2px solid var(--navy); }
+.cases > li { display: grid; grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
+.cases .idx { color: var(--cobalt); padding-top: 0.4rem; }
+.cases .client { color: var(--slate); margin-bottom: 0.6rem; letter-spacing: 0.08em; }
+.cases p { margin-top: 0.75rem; max-width: 50ch; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-content: start; }
+.metrics b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.125rem, 0.9rem + 0.9vw, 1.625rem); line-height: 1.2; color: var(--navy); font-variant-numeric: tabular-nums; }
+.metrics > div:first-child b { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem); background: var(--grad-hero); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.metrics span { display: block; margin-top: 0.4rem; font-size: 0.875rem; line-height: 1.4; color: var(--slate); }
+.partners { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 1.5rem; }
+.partners > .mono { color: var(--cobalt); padding-top: 0.3rem; }
+.partners ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.partners li { background: var(--white); padding: 1.25rem 1.4rem; display: grid; gap: 0.35rem; align-content: start; }
+.partners li a { font-family: var(--font-display); color: var(--navy); text-decoration: none; }
+.partners li a:hover { color: var(--cobalt); text-decoration: underline; text-underline-offset: 0.2em; }
+.partners li .mono { color: var(--slate); letter-spacing: 0.08em; }
+.partners li p { font-size: 0.9375rem; line-height: 1.5; }
 
 /* FAQ */
-.faq { border-top: 1px solid var(--ink); max-width: 56rem; margin-left: auto; }
+.faq { border-top: 2px solid var(--navy); max-width: 58rem; margin-left: auto; }
 .faq details { border-bottom: 1px solid var(--rule); }
-.faq summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 1.5rem; gap: 0.5rem; align-items: baseline; padding-block: 1.15rem; font-family: var(--font-display); font-stretch: 92%; font-weight: 650; font-size: var(--step-1); }
+.faq summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) 1.75rem; gap: 0.5rem; align-items: baseline; padding-block: 1.2rem; font-weight: 600; font-size: var(--fs-lg); color: var(--navy); transition: color 200ms var(--ease); }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary .mono { color: var(--accent); font-weight: 400; }
-.faq summary::after { content: "+"; font-family: var(--font-mono); font-weight: 400; text-align: right; transition: transform 200ms var(--ease); }
+.faq summary .mono { color: var(--cobalt); }
+.faq summary::after { content: "+"; font-family: var(--font-mono); font-weight: 400; text-align: center; color: var(--cobalt); transition: transform 220ms var(--ease); }
 .faq details[open] summary::after { transform: rotate(45deg); }
-.faq summary:hover { color: var(--accent); }
-.faq details p { padding: 0 1.5rem 1.4rem 4rem; max-width: 65ch; color: var(--muted); }
+.faq summary:hover { color: var(--cobalt); }
+.faq details p { padding: 0 1.75rem 1.5rem 4rem; max-width: 68ch; }
 
 /* Contact + footer */
-.contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
-.contact h2 { font-size: var(--step-4); font-stretch: 78%; font-weight: 800; text-transform: uppercase; line-height: 0.98; max-width: 14ch; }
-.contact p { color: var(--band-muted); margin-top: 1.25rem; max-width: 44ch; }
-.band .btn { border-color: var(--band-ink); }
-.band .btn-primary { background: var(--band-ink); color: var(--band); }
-.band .btn-primary:hover { background: var(--band-accent); border-color: var(--band-accent); }
-.band .btn-ghost { background: none; color: var(--band-ink); cursor: pointer; font: inherit; font-weight: 500; }
-.band .btn-ghost:hover { background: var(--band-ink); color: var(--band); }
-.contact dl { border-top: 1px solid var(--band-rule); }
-.contact dl > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.9rem; border-bottom: 1px solid var(--band-rule); }
-.contact dt { color: var(--band-muted); padding-top: 0.2rem; }
+.contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.contact h2 { font-size: var(--fs-display); line-height: 1.18; max-width: 18ch; margin-top: 1rem; }
+.contact .lede { margin-top: 1.25rem; }
+.contact dl { border-top: 1px solid rgba(255, 255, 255, 0.28); }
+.contact dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding-block: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.28); }
+.contact dt { padding-top: 0.25rem; }
 .contact dd { overflow-wrap: anywhere; }
-.contact dd a { text-decoration-color: var(--band-accent); text-underline-offset: 0.2em; }
+.contact dd a { text-underline-offset: 0.2em; }
 
-.site-footer { background: var(--band); color: var(--band-muted); padding-block: 3rem 2rem; font-size: 0.9375rem; }
+.site-footer { background: var(--navy-900); color: #aebfd6; padding-block: 3rem 2rem; font-size: 0.9375rem; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2fr)); gap: 2rem; }
-.site-footer .wordmark { color: var(--band-ink); margin-bottom: 0.9rem; }
-.site-footer .wordmark i { background: var(--band-accent); }
-.site-footer h3 { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--band-ink); margin-bottom: 0.9rem; }
-.site-footer ul { display: grid; gap: 0.45rem; }
+.site-footer .logo { margin-bottom: 1rem; }
+.site-footer h3 { font-family: var(--font-mono); font-size: var(--fs-micro); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white); margin-bottom: 1rem; }
+.site-footer ul { display: grid; gap: 0.5rem; }
 .site-footer a { text-decoration: none; }
-.site-footer a:hover { color: var(--band-ink); text-decoration: underline; text-underline-offset: 0.2em; }
-.legal { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--band-rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+.site-footer a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 0.2em; }
+.legal { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; letter-spacing: 0.08em; }
 
-@media (max-width: 62rem) {
+@media (max-width: 64rem) {
   .hero-grid, .contact { grid-template-columns: minmax(0, 1fr); }
-  .plate { max-width: 30rem; }
   .matrix > li { grid-template-columns: 3rem minmax(0, 1fr); }
   .matrix > li > :nth-child(n+3) { grid-column: 2; }
+  .cases > li { grid-template-columns: 3rem minmax(0, 1fr); }
+  .cases > li > .metrics { grid-column: 2; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .principles > li:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .principles > li:nth-child(even) { padding-left: 1.75rem; border-left: 1px solid rgba(255, 255, 255, 0.22); }
   .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 48rem) {
   .menu-btn { display: block; }
-  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 0.5rem var(--gutter) 1rem; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-bottom: 1px solid var(--rule); padding: 0.5rem var(--gutter) 1rem; }
   .nav.open { display: block; }
   .nav ul { flex-direction: column; gap: 0; }
-  .nav a { display: block; padding-block: 0.75rem; border-bottom: 1px solid var(--rule); }
+  .nav a { display: block; padding-block: 0.8rem; border-bottom: 1px solid var(--rule); background: none; }
   .site-header .btn { display: none; }
-  .section-head, .standards { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-  .spec, .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .spec > div:nth-child(3), .figures > div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .spec > div:nth-child(n+3), .figures > div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .section-head, .partners, .gate { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spec > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .spec > div:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .sequence, .surfaces, .partners ul, .gate-card { grid-template-columns: minmax(0, 1fr); }
   .principles { grid-template-columns: minmax(0, 1fr); }
-  .principles > li, .principles > li:nth-child(even) { padding: 1.5rem 0; border-left: 0; grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .principles > li, .principles > li:nth-child(even) { padding: 1.5rem 0; border-left: 0; }
   .faq summary { grid-template-columns: 2.75rem minmax(0, 1fr) 1.5rem; }
   .faq details p { padding-left: 3.25rem; padding-right: 0; }
+  .stack li { grid-template-columns: minmax(0, 1fr); }
+  .stack li p, .stack .tags { grid-column: 1; }
 }
 @media (max-width: 26rem) {
-  .tiles, .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .tiles, .foot-grid, .metrics { grid-template-columns: minmax(0, 1fr); }
   .tiles > li { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Blueprint layer ===== */
+:root { --font-note: "IM Fell English", "Iowan Old Style", Georgia, serif; --paper: #f4f7fc; --ink-line: rgba(30, 58, 95, 0.16); }
+body { background-color: var(--paper);
+  background-image: linear-gradient(rgba(30,58,95,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(30,58,95,0.045) 1px, transparent 1px), linear-gradient(rgba(30,58,95,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(30,58,95,0.07) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px; }
+.section.tint { background: transparent; }
+.band::before { background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px; -webkit-mask-image: none; mask-image: none; }
+.note { font-family: var(--font-note); font-style: italic; font-size: 1.125rem; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--cobalt); }
+.band .note { color: var(--cobalt-200); }
+.site-header::after { transform-origin: left; transform: scaleX(var(--progress, 0)); }
+
+/* registration marks on each sheet */
+.section > .wrap { position: relative; }
+.section > .wrap::before, .section > .wrap::after { content: ""; position: absolute; width: 22px; height: 22px; top: calc(var(--section-y) * -0.55); pointer-events: none;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat, linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat; color: var(--ink-line); }
+.section > .wrap::before { left: var(--gutter); } .section > .wrap::after { right: var(--gutter); }
+.band.section > .wrap::before, .band.section > .wrap::after { color: rgba(255,255,255,0.4); }
+.section-head > .mono { display: grid; gap: 0.6rem; align-content: start; }
+
+/* square the corners: drawings have no rounded cards */
+.sequence, .tiles, .partners ul, .surface, .gate-card, .stack { border-radius: 2px; }
+.sequence li, .tiles > li, .partners li, .surface, .faq, .matrix, .cases { background-color: rgba(255,255,255,0.82); }
+.surface { background-image: none; border: 1px solid var(--ink-line); border-top: 3px solid var(--cobalt); background-color: rgba(255,255,255,0.86); }
+.matrix > li, .cases > li { padding-inline: 1.25rem; }
+.faq summary, .faq details p { padding-inline-start: 1.25rem; } .faq details p { padding-left: 5.25rem; }
+.sequence, .tiles, .partners ul { background: var(--ink-line); border-color: var(--ink-line); }
+
+/* Fig. I: constructed N-mark */
+.plate { position: relative; }
+.plate svg { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+.plate figcaption { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; margin-top: 0.5rem; }
+.plate .spin { transform-origin: 280px 280px; animation: turn 240s linear infinite; }
+.plate .spin.rev { animation-direction: reverse; animation-duration: 360s; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.plate .draw { stroke-dasharray: 1; animation: draw 2.2s var(--ease) both; }
+.plate .draw.d2 { animation-delay: 0.5s; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.plate .cross { opacity: 0; transition: opacity 200ms var(--ease); }
+.plate.live .cross { opacity: 1; }
+.plate .hot { cursor: pointer; }
+.plate .hot circle.halo { fill: transparent; stroke: #fff; stroke-opacity: 0; transition: stroke-opacity 200ms var(--ease); }
+.plate .hot:hover circle.halo, .plate .hot:focus-visible circle.halo, .plate .hot.on circle.halo { stroke-opacity: 0.9; }
+.plate .hot:focus-visible { outline: none; }
+.plate .ann { opacity: 0.72; transition: opacity 220ms var(--ease); }
+.plate .ann.on { opacity: 1; }
+
+/* Fig. II: platform section explorer */
+.explorer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-bottom: 2.5rem; }
+.explorer svg { width: 100%; max-width: 26rem; height: auto; display: block; margin-inline: auto; color: var(--navy); }
+.explorer .ring { fill: rgba(255,255,255,0.7); stroke: currentColor; stroke-width: 1.2; cursor: pointer; transition: fill 240ms var(--ease); }
+.explorer .ring:hover { fill: var(--cobalt-50); }
+.explorer .ring.on { fill: url(#nv-grad); }
+.explorer .rlabel { fill: var(--navy); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 2px; pointer-events: none; transition: fill 240ms var(--ease); }
+.explorer .rlabel.on { fill: #fff; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.tabs button { font: inherit; font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: 0.12em; text-transform: uppercase; padding: 0.6rem 0.9rem; border: 1px solid var(--navy); background: rgba(255,255,255,0.8); color: var(--navy); border-radius: 2px; cursor: pointer; transition: background-color 200ms var(--ease), color 200ms var(--ease); }
+.tabs button:hover { background: var(--cobalt-50); }
+.tabs button[aria-selected="true"] { background: var(--grad-hero); color: #fff; border-color: transparent; }
+.tabpanel { background: rgba(255,255,255,0.86); border: 1px solid var(--ink-line); border-left: 3px solid var(--cobalt); padding: 1.5rem 1.75rem; min-height: 13.5rem; display: grid; gap: 0.75rem; align-content: start; }
+.tabpanel .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tabpanel .tags span { padding: 0.35rem 0.65rem; background: var(--cobalt-50); color: var(--navy); border-radius: 2px; letter-spacing: 0.08em; }
+
+/* Fig. III: the gate you can try */
+.gate-sim { margin-top: 2.5rem; border: 1px solid rgba(255,255,255,0.28); background: rgba(10,23,42,0.28); padding: clamp(1.25rem, 3vw, 2rem); border-radius: 2px; }
+.gate-sim > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; align-items: baseline; margin-bottom: 1.5rem; }
+.track { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.track::before { content: ""; position: absolute; left: 8%; right: 8%; top: 1.05rem; border-top: 1px dashed rgba(255,255,255,0.5); }
+.station { position: relative; display: grid; gap: 0.5rem; justify-items: center; text-align: center; }
+.station i { width: 2.1rem; height: 2.1rem; border: 1px solid #fff; border-radius: 50%; background: var(--navy-dark); display: grid; place-items: center; font-style: normal; transition: background-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+.station.gatepost i { border-radius: 2px; transform: rotate(45deg); } .station.gatepost i span { transform: rotate(-45deg); }
+.station.lit i { background: #fff; color: var(--navy); box-shadow: 0 0 0 6px rgba(255,255,255,0.18); }
+.station.stop i { background: var(--amber); border-color: var(--amber); color: #fff; }
+.station p { font-size: 0.875rem; color: rgba(255,255,255,0.82); max-width: 22ch; }
+.proposal { margin-top: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: center; border-top: 1px solid rgba(255,255,255,0.22); padding-top: 1.25rem; }
+.proposal .btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.proposal .btn { padding: 0.65rem 1rem; font-size: 0.9375rem; }
+.btn-ghost { background: transparent; color: rgba(255,255,255,0.85); border-color: transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+.btn-ghost:hover { color: #fff; }
+#gate-log { grid-column: 1 / -1; min-height: 1.6em; color: #fff; }
+
+/* Fig. IV: review calculator */
+.calc { margin-top: 2.5rem; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3rem); background: rgba(255,255,255,0.86); border: 1px solid var(--ink-line); border-top: 3px solid var(--cobalt); padding: clamp(1.25rem, 3vw, 2rem); }
+.calc label { display: block; font-weight: 600; color: var(--navy); margin: 0.75rem 0; }
+.calc output.big { display: block; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.375rem); line-height: 1.2; }
+.calc input[type="range"] { width: 100%; accent-color: var(--cobalt); height: 2rem; }
+.calc small { display: block; color: var(--slate); font-size: 0.875rem; margin-top: 0.75rem; line-height: 1.5; }
+.bars { display: grid; gap: 1.1rem; align-content: center; }
+.bar-row { display: grid; gap: 0.35rem; }
+.bar-row .mono { display: flex; justify-content: space-between; gap: 1rem; color: var(--navy); letter-spacing: 0.08em; }
+.bar { height: 0.9rem; background: repeating-linear-gradient(135deg, var(--ink-line) 0 1px, transparent 1px 6px); border: 1px solid var(--ink-line); }
+.bar > span { display: block; height: 100%; width: 100%; background: var(--navy); transform-origin: left; transition: transform 320ms var(--ease); }
+.bar.after > span { background: var(--grad-hero); }
+
+@media (max-width: 64rem) { .explorer, .calc { grid-template-columns: minmax(0, 1fr); } .plate { max-width: 34rem; } }
+@media (max-width: 48rem) { .track { gap: 0.5rem; } .proposal { grid-template-columns: minmax(0, 1fr); } .faq details p { padding-left: 1.25rem; } .matrix > li, .cases > li { padding-inline: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .plate .draw { stroke-dashoffset: 0; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- N-mark: source-of-truth paths from src/components/Logo.tsx in novatek-website -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="nv-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+    <symbol id="nv-mark" viewBox="0 0 80 88">
+      <path d="M 12 76 L 12 16 L 60 76 L 60 12" fill="none" stroke="url(#nv-grad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 60 12 L 70 5" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="12" cy="76" r="5" fill="#1e3a5f"/><circle cx="12" cy="16" r="4" fill="#1e3a5f"/>
+      <circle cx="60" cy="76" r="5" fill="#2563eb"/><circle cx="70" cy="5" r="3.5" fill="#2563eb"/>
+    </symbol>
+    <symbol id="nv-mark-white" viewBox="0 0 80 88">
+      <path d="M 12 76 L 12 16 L 60 76 L 60 12" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 60 12 L 70 5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="12" cy="76" r="5" fill="#fff"/><circle cx="12" cy="16" r="4" fill="#fff"/>
+      <circle cx="60" cy="76" r="5" fill="#fff"/><circle cx="70" cy="5" r="3.5" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="NOVATEK home"><i aria-hidden="true"></i>NOVATEK</a>
+    <a class="logo" href="#top" aria-label="NOVATEK home"><svg viewBox="0 0 80 88" aria-hidden="true"><use href="#nv-mark"/></svg><span>NOVA<b>TEK</b></span></a>
     <button class="menu-btn mono" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="#capabilities">Capabilities</a></li>
-        <li><a href="#stack">Stack</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#platform">Platform</a></li>
         <li><a href="#governance">Governance</a></li>
-        <li><a href="#work">Work</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
-    <a class="btn btn-primary" href="#contact">Book a briefing <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn-grad" href="#contact">Book a briefing <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
+  <section class="band on-dark" id="top">
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="mono eyebrow">Human-gated AI for industrial operations</p>
-          <h1>Operational AI that holds up in <em>an audit</em>.</h1>
-          <p class="lede">NOVATEK builds AI systems for industrial operations, engineering contracts and quality management. They run on the mail, spreadsheets and databases you already have, keep a named person on every decision that leaves the building, and report results you can check.</p>
+          <p class="mono">Folio 00 · AI &amp; data consultancy · South Africa</p>
+          <h1>South Africa’s next industrial era. <span>Human-led. AI-amplified.</span></h1>
+          <p class="lede">AI, operations intelligence and reliability engineering for the industries that keep the country running. We work on the systems the plant already owns, hold data in the jurisdiction that governs it, and measure the result against a baseline.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#contact">Book a briefing <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#work">See the engagement record</a>
+            <a class="btn btn-white" href="#contact">Book a briefing <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#platform">See NOVACORE, the platform</a>
           </div>
+          <ul class="chips mono">
+            <li>B-BBEE Level 1</li>
+            <li>POPIA-native</li>
+            <li>Data stored in South Africa</li>
+          </ul>
         </div>
-        <figure class="plate">
-          <div id="plate" role="img" aria-label="Section diagram of a NOVATEK system: the model at the centre, wrapped by a provenance layer, a guardrail layer with three human sign-off gates, and the deployment layer that connects to existing systems."></div>
-          <figcaption class="mono"><span>Fig. 01 / System section</span><span>G1–G3: human sign-off</span></figcaption>
+        <figure class="plate" id="plate-fig">
+          <div id="plate" role="group" aria-label="Figure one. The NOVATEK N-mark drawn as an engineering construction inside a circle and a square. Its nodes stand for source records, its strokes for stated relationships and its arrow for the measured outcome."></div>
+          <figcaption><span class="note">Fig. I. The mark, constructed: every node a record, every line a relation.</span><span class="mono" id="plate-xy" aria-hidden="true">X 000 · Y 000</span></figcaption>
         </figure>
       </div>
       <dl class="spec" aria-label="System specification">
-        <div><dt class="mono">Reasoning</dt><dd>Claude API. Structured extraction against a schema defined before the prompt is written.</dd></div>
-        <div><dt class="mono">Provenance</dt><dd>Each output keeps a reference to the email, document or technician note it came from.</dd></div>
-        <div><dt class="mono">Guardrails</dt><dd>Hard sign-off gates. Nothing reaches a client or a record of consequence without approval.</dd></div>
-        <div><dt class="mono">Deployment</dt><dd>Beside your existing systems, through their APIs or exports. No rip-and-replace.</dd></div>
+        <div><dt class="mono">Reasoning</dt><dd>Agents plan, retrieve and propose. None of them commits. The model layer is deliberately replaceable.</dd></div>
+        <div><dt class="mono">Provenance</dt><dd>Every inference carries the source it came from, the version of that source and when it was read.</dd></div>
+        <div><dt class="mono">Guardrails</dt><dd>A mandatory, non-bypassable human confirmation gate on every write action.</dd></div>
+        <div><dt class="mono">Deployment</dt><dd>A layer over your existing systems. One scoped connector per source, with no master key.</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="section" id="capabilities" aria-labelledby="cap-h">
+  <section class="section" id="services" aria-labelledby="services-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono"><b>01</b> / Capabilities</p>
+        <p class="mono">01 / What we do<span class="note">six instruments, one method</span></p>
         <div>
-          <h2 id="cap-h">Six things we build and deliver.</h2>
-          <p>Each one ends in something you can inspect: a running service, a specification, a report with its sources attached.</p>
+          <h2 id="services-h">Six service pillars, each with a measured outcome.</h2>
+          <p>We baseline the process first, intervene where the waste actually is, and measure the delta.</p>
         </div>
       </div>
       <ol class="matrix">
-        <li>
-          <span class="mono idx">01</span>
-          <h3>Operational intelligence</h3>
-          <p>Unstructured mail and documents become a ranked list of priorities and actions, per site or station, every week.</p>
-          <ul><li>Schema-validated extraction service</li><li>Priority and action-item register</li><li>Source link on every item</li></ul>
-        </li>
-        <li>
-          <span class="mono idx">02</span>
-          <h3>Gated workflow systems</h3>
-          <p>Service and inspection work moves through fixed steps. The system blocks the next step until the right person approves the last one.</p>
-          <ul><li>Step and gate definition</li><li>Report drafts from technician notes</li><li>Image defect detection with confidence scores</li></ul>
-        </li>
-        <li>
-          <span class="mono idx">03</span>
-          <h3>Contract intelligence</h3>
-          <p>NEC3 and NEC4 contracts read for terms, parties, dates, values and obligations, with deadlines tracked after signature.</p>
-          <ul><li>Clause extraction and comparison</li><li>Obligation and deadline register</li><li>Risk flags and executive summary</li></ul>
-        </li>
-        <li>
-          <span class="mono idx">04</span>
-          <h3>Integration engineering</h3>
-          <p>The connections between the model and the systems that hold your data, built as services you can host and monitor.</p>
-          <ul><li>Microsoft Graph ingestion</li><li>MCP servers and routing layers</li><li>FastAPI and NestJS services</li></ul>
-        </li>
-        <li>
-          <span class="mono idx">05</span>
-          <h3>Discovery and specification</h3>
-          <p>We find out what the operation needs before anything is built, and write it down in a form a build team can be held to.</p>
-          <ul><li>Stakeholder interviews and process models</li><li>Requirements with a traceability matrix</li><li>Proof of concept on your data</li></ul>
-        </li>
-        <li>
-          <span class="mono idx">06</span>
-          <h3>Reporting and BI</h3>
-          <p>KPI dashboards and incident registers that people on the floor can fill in and managers can read at a glance.</p>
-          <ul><li>Power BI models and DAX measures</li><li>SLA and priority-matrix tracking</li><li>Excel and VBA tools for floor staff</li></ul>
-        </li>
+        <li><span class="mono idx">01</span><h3>Strategic AI Implementation</h3>
+          <p>Bespoke AI solutions from prompt engineering through to full assembly-line architectures. We specialise in document analysis, NEC contract review and structured agentic workflows for engineering operations.</p>
+          <ul><li>AI readiness review</li><li>NEC contract analysis</li><li>Transformation roadmap</li></ul></li>
+        <li><span class="mono idx">02</span><h3>Operations Intelligence</h3>
+          <p>Real-time dashboards and decision-support systems that turn operational data into executive insight across multiple sites and business units.</p>
+          <ul><li>Multi-site monitoring</li><li>Baseline and KPI definition</li><li>Measured improvement cycles</li></ul></li>
+        <li><span class="mono idx">03</span><h3>Data Analytics</h3>
+          <p>End-to-end data pipelines, ETL and Power BI reporting that turn raw operational data into validated, auditable business intelligence. Every metric carries provenance.</p>
+          <ul><li>Pipeline architecture</li><li>Power BI semantic models</li><li>Provenance-traced reporting</li></ul></li>
+        <li><span class="mono idx">04</span><h3>Process Automation</h3>
+          <p>Workflow automation with Microsoft Power Automate, Python and custom integrations that eliminate manual handoffs. Always with a human confirmation gate on writes.</p>
+          <ul><li>Power Automate / Python workflows</li><li>Human-in-the-loop guardrails</li><li>M365 + Google Cloud integrations</li></ul></li>
+        <li><span class="mono idx">05</span><h3>Engineering Management &amp; NEC Contract Administration</h3>
+          <p>Technical operations management, outage planning and full NEC3/NEC4 contract lifecycle administration, including local-content declarations and the evidence that has to sit behind them.</p>
+          <ul><li>Outage planning</li><li>NEC3 / NEC4 lifecycle</li><li>SBD 6.2 and local-content evidence</li></ul></li>
+        <li><span class="mono idx">06</span><h3>Skills Development &amp; Training</h3>
+          <p>Artisan training programmes, TVET workplace partnerships, AI workspace upskilling and leadership development for engineering teams. Capability that stays with your people after we leave.</p>
+          <ul><li>Artisan and TVET partnerships</li><li>AI workspace upskilling</li><li>Engineering leadership development</li></ul></li>
       </ol>
     </div>
   </section>
 
-  <section class="section" id="stack" aria-labelledby="stack-h">
+  <section class="section tint" id="platform" aria-labelledby="platform-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono"><b>02</b> / Integration and stack</p>
+        <p class="mono">02 / What we build<span class="note">select a layer to read its section</span></p>
         <div>
-          <h2 id="stack-h">We sit on top of what you already run.</h2>
-          <p>Each tile is a surface we have shipped against, and how we connect to it.</p>
+          <h2 id="platform-h">NOVACORE, the platform.</h2>
+          <p>The intelligence inside your operations control centre. One place to manage production, projects and assets, built on the records the plant already owns.</p>
+        </div>
+      </div>
+      <div class="explorer">
+        <div id="rings" aria-hidden="true"></div>
+        <div>
+          <div class="tabs" role="tablist" aria-label="NOVACORE layers">
+            <button type="button" role="tab" id="tab-surfaces" aria-controls="layer-panel" aria-selected="true" data-k="surfaces">Surfaces</button>
+            <button type="button" role="tab" id="tab-ontology" aria-controls="layer-panel" aria-selected="false" data-k="ontology" tabindex="-1">Ontology</button>
+            <button type="button" role="tab" id="tab-foundations" aria-controls="layer-panel" aria-selected="false" data-k="foundations" tabindex="-1">Foundations</button>
+          </div>
+          <div class="tabpanel" id="layer-panel" role="tabpanel" aria-labelledby="tab-surfaces" tabindex="0"></div>
+          <p class="note" style="margin-top:0.9rem">Fig. II. Plant, process and people bound into one map. Everything above it is an answer.</p>
+        </div>
+      </div>
+      <ol class="sequence">
+        <li><span class="mono">01 · They own</span><p>P&amp;IDs, general arrangements, layouts, job cards, SOPs and maintenance history. Complete, and unusable.</p></li>
+        <li><span class="mono">02 · We build</span><p>The ontology of that plant. Every asset a noun, every action a verb.</p></li>
+        <li><span class="mono">03 · They get</span><p>Ask it, then walk it. Root cause backwards, impact forwards.</p></li>
+      </ol>
+      <div class="surfaces">
+        <article class="surface">
+          <header><h3>Capture</h3><span class="mono where">In the field, on a phone</span></header>
+          <span class="mono maturity">Designed · funded by this round</span>
+          <p>Where the record is fed. Fitters capture photos and a voice note against their assigned work order as the job happens. The camera flags what it sees as proposals for a person to accept or reject.</p>
+          <ul><li>Identity comes from the work order</li><li>Observes and proposes, never concludes</li><li>Works with no signal, reconciles on reconnect</li></ul>
+        </article>
+        <article class="surface">
+          <header><h3>Walk</h3><span class="mono where">On site or at a desk, in the twin</span></header>
+          <span class="mono maturity">Demonstrable · synthetic plant, real enforcement</span>
+          <p>Where the record is used. A navigable model of the site with history, open deviations, procedures and next service dates one glance from each asset.</p>
+          <ul><li>Geometry from the client’s own drawings</li><li>Kept current by Capture, not by re-survey</li><li>Status shown, condition never inferred</li></ul>
+          <p class="demo"><a href="https://ipv-demo-psi.vercel.app">Open the live demo</a>. The governance and binding layer is real and enforced server-side. The plant is synthetic and its records are invented. The agent and its retrieval layer are not in the demo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="integrations" aria-labelledby="int-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="mono">03 / Built on what you have<span class="note">the source stays the source</span></p>
+        <div>
+          <h2 id="int-h">A layer on top of your systems. No rip-and-replace.</h2>
         </div>
       </div>
       <ul class="tiles">
-        <li><p class="mono"><span>I-01</span><span>Graph API</span></p><strong>Microsoft 365</strong><p>Mail and document ingestion from Outlook and SharePoint into a hosted service.</p></li>
-        <li><p class="mono"><span>I-02</span><span>Files, VBA</span></p><strong>Excel workbooks</strong><p>Read and written in place. Forms built for artisans, dashboards for managers.</p></li>
-        <li><p class="mono"><span>I-03</span><span>Prisma, Drizzle</span></p><strong>SQL databases</strong><p>Postgres, Supabase and SQLite as the system of record for extracted data.</p></li>
-        <li><p class="mono"><span>I-04</span><span>MCP</span></p><strong>Notion</strong><p>Database schemas, create, read, update and delete, and two-way task relations.</p></li>
-        <li><p class="mono"><span>I-05</span><span>Messages API</span></p><strong>Anthropic Claude</strong><p>Extraction, drafting and research agents with streaming responses.</p></li>
-        <li><p class="mono"><span>I-06</span><span>Vision API</span></p><strong>Google Cloud Vision</strong><p>Defect detection on inspection photos, inside a human-gated workflow.</p></li>
-        <li><p class="mono"><span>I-07</span><span>DAX, Power Query</span></p><strong>Power BI</strong><p>Star-schema models fed by Python ETL from operational sources.</p></li>
-        <li><p class="mono"><span>I-08</span><span>REST, exports</span></p><strong>ERP and line-of-business</strong><p>Connected through the vendor API where one exists, scheduled exports where it does not.</p></li>
+        <li><span class="mono">01</span><strong>Microsoft 365</strong><p>Outlook · Teams · SharePoint · OneDrive · Power Platform</p></li>
+        <li><span class="mono">02</span><strong>Google Cloud</strong><p>Cloud Storage · Cloud SQL · Cloud Run · BigQuery</p></li>
+        <li><span class="mono">03</span><strong>ERP &amp; finance</strong><p>SAP · Sage · Pastel · Xero · custom GL systems</p></li>
+        <li><span class="mono">04</span><strong>CRM &amp; sales</strong><p>Salesforce · HubSpot · Zoho · Pipedrive</p></li>
+        <li><span class="mono">05</span><strong>Databases</strong><p>Postgres · MS SQL · MySQL · Oracle · pgvector</p></li>
+        <li><span class="mono">06</span><strong>BI &amp; reporting</strong><p>Power BI · Tableau · custom dashboards</p></li>
+        <li><span class="mono">07</span><strong>Spreadsheets &amp; files</strong><p>Excel · CSV · scanned PDFs · email exports</p></li>
+        <li><span class="mono">08</span><strong>Legacy &amp; custom</strong><p>On-prem systems · internal APIs · decades-old line-of-business apps</p></li>
       </ul>
-      <p class="note">ERP connections are scoped per engagement. Ask us about your system and we will tell you whether we have worked with it.</p>
+      <p class="quote">Your source systems stay the source of truth. We build a layer on top that reads them, learns from them, and proposes. It never replaces them.</p>
     </div>
   </section>
 
-  <section class="section band" id="governance" aria-labelledby="gov-h">
+  <section class="section band navy on-dark" id="governance" aria-labelledby="gov-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono"><b>03</b> / Operating principles</p>
+        <p class="mono">04 / Governance<span class="note">nothing is written unseen</span></p>
         <div>
-          <h2 id="gov-h">A defect marked closed while still open does not stay on the page. It travels.</h2>
-          <p>These rules apply to every system we build. They are written into the specification, and you can test for each of them.</p>
+          <h2 id="gov-h">We build systems of insight, never systems of record.</h2>
+          <p>You remain the owner of your data. These six commitments are written into every engagement.</p>
         </div>
       </div>
       <ol class="principles">
-        <li><span class="mono">P-01</span><h3>People approve. Models draft.</h3><p>A named person signs off anything that leaves your organisation. The system enforces the gate, so it cannot be skipped on a busy day.</p></li>
-        <li><span class="mono">P-02</span><h3>Schema before prompt.</h3><p>We define the fields, types and validation first. Output that fails validation is rejected and never reaches a register.</p></li>
-        <li><span class="mono">P-03</span><h3>Every output has a source.</h3><p>An item in a report links back to the message, clause or note it was drawn from, so a reviewer can check it in one step.</p></li>
-        <li><span class="mono">P-04</span><h3>Data stays where it is governed.</h3><p>We send the model the minimum fields a task needs. What is sent, where and why is documented for your information officer under POPIA.</p></li>
-        <li><span class="mono">P-05</span><h3>Evidence over theatre.</h3><p>We show working systems on real data. A demo that only runs on prepared inputs is labelled as a demo.</p></li>
-        <li><span class="mono">P-06</span><h3>Status stated plainly.</h3><p>Running, in build and offline mean what they say. The engagement record below uses the same words.</p></li>
+        <li><span class="mono">G-01</span><h3>Data ownership</h3><p>You remain the owner of your data. We operate as a processor, under your instruction and on your mandate.</p></li>
+        <li><span class="mono">G-02</span><h3>In-country storage</h3><p>Client data is stored in South Africa, on in-country infrastructure.</p></li>
+        <li><span class="mono">G-03</span><h3>In-region processing</h3><p>Routine processing runs in-region. Where a workload moves, it moves deliberately and on the record.</p></li>
+        <li><span class="mono">G-04</span><h3>Disclosed cross-border inference</h3><p>Some frontier AI models are not yet hosted in South Africa. Where a workload requires one, that processing is disclosed and scoped in writing before it runs.</p></li>
+        <li><span class="mono">G-05</span><h3>Access control and encryption</h3><p>Role-based access control and encryption are standard, with mTLS between services and a full audit trail on every tool call.</p></li>
+        <li><span class="mono">G-06</span><h3>Secure deletion</h3><p>Certified data destruction on project closure or contract termination.</p></li>
       </ol>
+      <div class="gate">
+        <p class="mono">Standing</p>
+        <div class="gate-card">
+          <div><h3>Human Confirmation Gate</h3><p>Reads traverse freely. Writes always pass through human consent.</p></div>
+          <div><h3>B-BBEE Level 1</h3><p>100% Black-owned South African company, with 135% procurement recognition on your spend.</p></div>
+          <div><h3>POPIA compliant</h3><p>Architected for the Protection of Personal Information Act 4 of 2013.</p></div>
+        </div>
+      </div>
+    <div class="gate-sim" id="gate-sim">
+        <header><h3>Try the Human Confirmation Gate</h3><span class="note">Fig. III. An illustration with an invented work order.</span></header>
+        <div class="track">
+          <div class="station lit" id="st-agent"><i class="mono"><span>A</span></i><strong>Agent proposes</strong><p>Reads traverse freely. A write is only ever a proposal.</p></div>
+          <div class="station gatepost" id="st-gate"><i class="mono"><span>G</span></i><strong>Human gate</strong><p>A named person approves or rejects.</p></div>
+          <div class="station" id="st-source"><i class="mono"><span>S</span></i><strong>Source system</strong><p>Your record of authority. Unchanged until approval.</p></div>
+        </div>
+        <div class="proposal">
+          <p><span class="mono">Proposed write</span><br>Close deviation DV-0147 on pump P-102, citing job card JC-3381 rev B.</p>
+          <div class="btns">
+            <button class="btn btn-white" type="button" data-gate="approve">Approve</button>
+            <button class="btn btn-outline" type="button" data-gate="reject">Reject</button>
+            <button class="btn btn-ghost" type="button" data-gate="bypass">Commit without approval</button>
+          </div>
+          <p class="note" id="gate-log" role="status" aria-live="polite">Waiting at the gate for a person.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-h">
+  <section class="section" id="outcomes" aria-labelledby="out-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono"><b>04</b> / Engagement record</p>
+        <p class="mono">05 / Proven outcomes<span class="note">measured, then stated</span></p>
         <div>
-          <h2 id="work-h">What has been built, and where it stands today.</h2>
+          <h2 id="out-h">Four engagements, with the numbers each one produced.</h2>
         </div>
       </div>
-      <div class="figures">
-        <div><b>11</b><span>gated steps in the workshop service workflow</span></div>
-        <div><b>3</b><span>human sign-offs between the model and a client report</span></div>
-        <div><b>50–100</b><span>operational emails structured each week</span></div>
-        <div><b>71</b><span>requirements traced in one enterprise specification</span></div>
+      <ol class="cases">
+        <li><span class="mono idx">01</span>
+          <div><p class="mono client">Engineering services firm · NEC contract environment</p><h3>AI-Powered Contract Analysis Assembly Line</h3><p>Review time reduced 75–80%. Consistent, audit-ready risk reports delivered in 3–5 hours, down from 15–20 hours per document.</p></div>
+          <div class="metrics"><div><b>75–80%</b><span>Time reduction</span></div><div><b>100+</b><span>Pre-built modules</span></div><div><b>8</b><span>Risk categories</span></div></div></li>
+        <li><span class="mono idx">02</span>
+          <div><p class="mono client">National power utility · multi-site operations</p><h3>Executive Intelligence Platform</h3><p>R555K of latent financial risk surfaced within 24 hours of go-live. Manual reporting cycle eliminated.</p></div>
+          <div class="metrics"><div><b>R555K</b><span>Risk identified</span></div><div><b>10+</b><span>Sites monitored</span></div><div><b>24h</b><span>Refresh cadence</span></div></div></li>
+        <li><span class="mono idx">03</span>
+          <div><p class="mono client">Industrial workshop · repair operations</p><h3>Workshop Automation &amp; Throughput Recovery</h3><p>A 69% overdue rate uncovered and triaged. R280K of at-risk revenue identified for recovery.</p></div>
+          <div class="metrics"><div><b>69%</b><span>Overdue rate uncovered</span></div><div><b>R280K</b><span>Revenue at risk surfaced</span></div><div><b>161 days</b><span>Average completion (baseline)</span></div></div></li>
+        <li><span class="mono idx">04</span>
+          <div><p class="mono client">Corporate function · executive forum</p><h3>Meeting Intelligence &amp; MANCO Automation</h3><p>Documentation time reduced 90%, from a baseline of more than 40 hours per cycle. Action-item compliance materially improved.</p></div>
+          <div class="metrics"><div><b>90%</b><span>Documentation time saved</span></div><div><b>40h+</b><span>Per-cycle baseline</span></div><div><b>1</b><span>Source-linked decision register</span></div></div></li>
+      </ol>
+      <div class="calc">
+        <div>
+          <p class="mono" style="color:var(--cobalt)">Fig. IV · Engagement 01, applied to you</p>
+          <label for="docs">Contracts reviewed per year: <output id="docs-out" for="docs">24</output></label>
+          <input type="range" id="docs" name="docs" min="1" max="120" step="1" value="24">
+          <output class="big grad-text" id="saved" for="docs">240–408 h</output>
+          <p>returned to your engineers each year.</p>
+          <small>Uses the measured range from engagement 01: 15–20 hours per document by hand, 3–5 hours with the AI Contract Analyst and human review. Your documents will differ.</small>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><p class="mono"><span>By hand</span><span id="before-h">360–480 h</span></p><div class="bar"><span id="before-bar"></span></div></div>
+          <div class="bar-row"><p class="mono"><span>With the Contract Analyst</span><span id="after-h">72–120 h</span></p><div class="bar after"><span id="after-bar"></span></div></div>
+          <p class="note">A quarter of the hours, the same clauses, each finding cited.</p>
+        </div>
       </div>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Engagement record table">
-        <table>
-          <thead><tr><th scope="col">Ref</th><th scope="col">System</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead>
-          <tbody>
-            <tr><td class="mono">E-01</td><th scope="row">Workshop Intelligence System<small>BRIMIS Engineering</small></th><td>Valve and pump servicing across seven-plus Eskom power stations. Repair is locked until the client approves the purchase order.</td><td><span class="status">Redeploy pending</span></td></tr>
-            <tr><td class="mono">E-02</td><th scope="row">Central Intelligence System<small>Client operations, private</small></th><td>Weekly operational mail turned into validated priorities, actions and per-station intelligence.</td><td><span class="status on">Running</span></td></tr>
-            <tr><td class="mono">E-03</td><th scope="row">Contract Management Platform<small>NEC3 and NEC4</small></th><td>Term extraction, clause comparison, risk identification and obligation tracking.</td><td><span class="status on">Live demo</span></td></tr>
-            <tr><td class="mono">E-04</td><th scope="row">Incident Management System<small>BRIMIS Engineering</small></th><td>P1 to P4 priority matrix with SLA tracking and a KPI dashboard, in Excel and VBA.</td><td><span class="status done">Delivered</span></td></tr>
-            <tr><td class="mono">E-05</td><th scope="row">D2A Target Account Intelligence<small>NOVATEK</small></th><td>Account profiling and pursuit scoring grounded in a two-pass web research agent.</td><td><span class="status on">Live demo</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="standards">
-        <p class="mono">Standards we work to</p>
-        <ul class="mono">
-          <li>ISO 9001:2015</li><li>NEC3 / NEC4</li><li>BABOK v3</li><li>POPIA</li><li>Model Context Protocol</li>
+      <div class="partners">
+        <p class="mono">Partners &amp; associations</p>
+        <ul>
+          <li><a href="https://liquidc2.com/">LiquidC2</a><span class="mono">Strategic channel partner</span><p>Cloud and cyber-security infrastructure across Africa, from a Cassava Technologies business.</p></li>
+          <li><a href="https://saaiassociation.co.za/">SAAIA</a><span class="mono">Industry association</span><p>Member of the South African Artificial Intelligence Association.</p></li>
+          <li><a href="https://witscrucible.org/">Wits Crucible</a><span class="mono">Talent &amp; innovation partner</span><p>Graduate pipeline from the University of the Witwatersrand’s Centre for Entrepreneurship.</p></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="section" id="faq" aria-labelledby="faq-h">
+  <section class="section tint" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="section-head">
-        <p class="mono"><b>05</b> / Questions buyers ask</p>
+        <p class="mono">06 / Common questions<span class="note">asked by buyers, answered plainly</span></p>
         <div><h2 id="faq-h">Security, data location, autonomy and scope.</h2></div>
       </div>
       <div class="faq">
-        <details open><summary><span class="mono">Q-01</span>Where does our data go?</summary><p>Your data stays in the systems that already hold it. We read from them through their APIs, send only the fields a task needs to the model, and write results back to a store you control. Model processing runs on the Anthropic API, which is hosted outside South Africa. Where that is not acceptable for a class of data, we scope it out or redact it before the call. The data flow is documented and agreed before build starts.</p></details>
-        <details><summary><span class="mono">Q-02</span>Does the AI act on its own?</summary><p>No. Models draft, extract and classify. A named person approves anything that leaves your organisation or changes a record of consequence. In our workshop system, three human sign-offs sit between the model and the report a client receives.</p></details>
-        <details><summary><span class="mono">Q-03</span>Do we have to replace our existing systems?</summary><p>No. We build on Microsoft 365, Excel, SQL databases, Notion and REST APIs as they stand. If a system has no API, we work from its exports.</p></details>
-        <details><summary><span class="mono">Q-04</span>How is POPIA handled?</summary><p>We design to POPIA's conditions: a stated purpose for each data flow, the minimum necessary fields, access logging, and an operator agreement where we process personal information on your behalf. We are not a law firm. Your information officer signs off the design.</p></details>
-        <details><summary><span class="mono">Q-05</span>What does a first engagement look like?</summary><p>A scoped discovery: stakeholder interviews, a process model and a written specification, followed by a proof of concept on your real data. You decide on a full build after you have seen it work.</p></details>
-        <details><summary><span class="mono">Q-06</span>Which models do you use?</summary><p>We build mainly on the Anthropic Claude API and have shipped Google Cloud Vision for image inspection. The model used for each task is recorded in the specification, so it can be changed without rebuilding the workflow.</p></details>
-        <details><summary><span class="mono">Q-07</span>How do we know it worked?</summary><p>We agree the measures in the specification before build: volumes handled, turnaround time, and error or rework rates. We report against them, and we say plainly when a system is offline or still in build.</p></details>
+        <details open><summary><span class="mono">Q-01</span>What does NOVATEK do?</summary><p>NOVATEK builds operations intelligence for mid-market industrial enterprises in regulated, resource-driven economies: power generation, heavy engineering, mining services and fabrication. We turn fragmented operational knowledge into measurable institutional intelligence, and the platform is built to hold data in the jurisdiction that governs it. Based in Johannesburg; POPIA-native and B-BBEE Level 1.</p></details>
+        <details><summary><span class="mono">Q-02</span>Who does NOVATEK serve?</summary><p>Industrial enterprises of roughly 50 to 500 employees with small in-house IT teams: valves, pumps, fabrication, mining services and construction, plus power generation and energy-transition work. Cross-border delivery is proven rather than theoretical, from an active Botswana engagement, and the architecture is per-jurisdiction by design, so the same system fits any market that governs where its data lives and how much of its content must be local. We also serve B-BBEE-conscious procurement across government, SOEs and large enterprise.</p></details>
+        <details><summary><span class="mono">Q-03</span>Where is our data stored, and does any of it leave the country?</summary><p>Data is held in the jurisdiction that governs it. For South African clients that means stored in South Africa on in-country infrastructure, with routine processing in-region. You remain the data owner; we operate as a processor. Role-based access control and encryption are standard, with mTLS between services and a full audit trail on every tool call. Some frontier AI models are not yet hosted in every jurisdiction we work in. Where a workload requires one, that cross-border processing is disclosed explicitly and scoped in writing before it runs. We do not obscure it.</p></details>
+        <details><summary><span class="mono">Q-04</span>Does the AI make decisions automatically?</summary><p>No. Every write action passes through a mandatory human confirmation gate, so no black-box AI acts on your behalf. Reads traverse freely; writes always require human consent. Human review is also mandatory on all AI-generated contract analysis.</p></details>
+        <details><summary><span class="mono">Q-05</span>What is NOVAFLOW, and why does a software company run a pump division?</summary><p>NOVAFLOW is NOVATEK’s flow-assets division: brand-agnostic service, repair, reliability and spares for pumps and valves, with an agentic AI layer built in. It exists because our software is only as defensible as the industrial record it is correct about, and that record is earned in the workshop rather than licensed. It is an internal division, not a separate company or joint venture, and it is self-funded. It holds no equipment distributorship or agency, does not import or stock equipment, and does not compete with the clients it serves.</p></details>
+        <details><summary><span class="mono">Q-06</span>What technology does NOVATEK build on?</summary><p>We commit to behaviour rather than to a vendor. The ontology of the operation is held as a property graph; retrieval traverses that structure before any text is read; a constellation of agents plans, retrieves and proposes, and none of them commits; and every source system is reached through its own scoped connector rather than one master key. Every inference carries a citation chain back to an authoritative source record, and every write passes a human confirmation gate. The components underneath are deliberately replaceable, and naming one of them as the identity of the product would be a mistake.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="section band" id="contact" aria-labelledby="contact-h">
+  <section class="section band on-dark" id="contact" aria-labelledby="contact-h">
+    <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 80 88"><use href="#nv-mark-white"/></svg></div>
     <div class="wrap contact">
       <div>
-        <p class="mono eyebrow" style="color:var(--band-muted)">06 / Briefing</p>
-        <h2 id="contact-h">Bring the messy environment.</h2>
-        <p>A briefing is a working conversation about one process, its systems and its constraints. You leave with a view on whether it is worth a proof of concept.</p>
+        <p class="mono">07 / Contact</p>
+        <h2 id="contact-h">Bring us the operation, the constraint and the decision.</h2>
+        <p class="lede">Tell us what you run, what is holding it back and what you need to decide. We reply within one working day.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:matthew@novatekllc.co.za?subject=Briefing%20request">Email to book a briefing <span class="arrow" aria-hidden="true">→</span></a>
-          <button class="btn btn-ghost" id="copy-email" type="button">Copy email address</button>
+          <a class="btn btn-white" href="mailto:info@novatekllc.co.za?subject=Briefing%20request">Email to book a briefing <span class="arrow" aria-hidden="true">→</span></a>
+          <button class="btn btn-outline" id="copy-email" type="button">Copy email address</button>
         </div>
       </div>
       <dl>
-        <div><dt class="mono">Email</dt><dd><a href="mailto:matthew@novatekllc.co.za">matthew@novatekllc.co.za</a></dd></div>
-        <div><dt class="mono">Phone</dt><dd data-placeholder="phone">+27 00 000 0000</dd></div>
-        <div><dt class="mono">Location</dt><dd>Johannesburg, South Africa</dd></div>
-        <div><dt class="mono">Hours</dt><dd>SAST (UTC+2). US Eastern cover 15:00 to 21:00 by arrangement.</dd></div>
+        <div><dt class="mono">Email</dt><dd><a href="mailto:info@novatekllc.co.za">info@novatekllc.co.za</a></dd></div>
+        <div><dt class="mono">Based in</dt><dd>Johannesburg, Gauteng, South Africa</dd></div>
+        <div><dt class="mono">Serving</dt><dd>South Africa and SADC, with an active Botswana engagement</dd></div>
+        <div><dt class="mono">Web</dt><dd><a href="https://www.novatekllc.co.za/">www.novatekllc.co.za</a></dd></div>
       </dl>
     </div>
   </section>
 </main>
 
-<footer class="site-footer" id="footer">
+<footer class="site-footer on-dark">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="wordmark" href="#top"><i aria-hidden="true"></i>NOVATEK</a>
-        <p style="max-width:34ch">Human-gated AI for industrial operations, engineering contracts and quality management.</p>
+        <a class="logo white" href="#top" aria-label="NOVATEK home"><svg viewBox="0 0 80 88" aria-hidden="true"><use href="#nv-mark-white"/></svg><span>NOVA<b>TEK</b></span></a>
+        <p style="max-width:36ch">Intelligent Solutions. Operations intelligence for industrial enterprises, human-led and AI-amplified.</p>
       </div>
       <nav aria-label="Site">
         <h3>Site</h3>
-        <ul><li><a href="#capabilities">Capabilities</a></li><li><a href="#stack">Integration and stack</a></li><li><a href="#governance">Governance</a></li><li><a href="#work">Engagement record</a></li><li><a href="#faq">FAQ</a></li></ul>
+        <ul><li><a href="#services">Services</a></li><li><a href="#platform">Platform</a></li><li><a href="#integrations">Integrations</a></li><li><a href="#governance">Governance</a></li><li><a href="#outcomes">Outcomes</a></li><li><a href="#faq">FAQ</a></li></ul>
       </nav>
-      <nav aria-label="Legal">
-        <h3>Legal</h3>
-        <ul data-placeholder="legal-links"><li><a href="#footer">Privacy notice (POPIA)</a></li><li><a href="#footer">PAIA manual</a></li><li><a href="#footer">Terms of engagement</a></li></ul>
+      <nav aria-label="Pages">
+        <h3>Pages</h3>
+        <ul><li><a href="https://www.novatekllc.co.za/platform">NOVACORE</a></li><li><a href="https://www.novatekllc.co.za/partners">Partners &amp; associations</a></li><li><a href="https://www.novatekllc.co.za/privacy">Privacy</a></li><li><a href="https://www.novatekllc.co.za/terms">Terms</a></li></ul>
       </nav>
       <div>
         <h3>Contact</h3>
-        <ul><li><a href="mailto:matthew@novatekllc.co.za">matthew@novatekllc.co.za</a></li><li>Johannesburg, South Africa</li><li><a href="https://www.linkedin.com/in/matthew-koeberg-a76760296">LinkedIn</a></li><li><a href="https://github.com/MattSlayed">GitHub</a></li></ul>
+        <ul><li><a href="mailto:info@novatekllc.co.za">info@novatekllc.co.za</a></li><li>Johannesburg, South Africa</li></ul>
       </div>
     </div>
-    <p class="legal mono"><span>© 2026 NOVATEK</span><span data-placeholder="registration">Company registration no. to be added</span></p>
+    <p class="legal mono"><span>© 2026 NOVATEK LLC (Pty) Ltd · Reg. 2025/796748/07</span><span>B-BBEE Level 1 · POPIA compliant</span></p>
   </div>
 </footer>
 
 <script>
-// Mobile menu
 (function () {
   var btn = document.getElementById('menu-btn'), nav = document.getElementById('site-nav');
   btn.addEventListener('click', function () {
@@ -537,76 +752,145 @@ td.mono { color: var(--accent); white-space: nowrap; }
   nav.addEventListener('click', function (e) {
     if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
   });
-})();
-
-// Copy email
-(function () {
-  var b = document.getElementById('copy-email');
-  b.addEventListener('click', function () {
-    navigator.clipboard.writeText('matthew@novatekllc.co.za').then(
-      function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email address'; }, 1800); },
-      function () { b.textContent = 'Select the address to copy it'; }
+  var copy = document.getElementById('copy-email');
+  copy.addEventListener('click', function () {
+    navigator.clipboard.writeText('info@novatekllc.co.za').then(
+      function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy email address'; }, 1800); },
+      function () { copy.textContent = 'Select the address to copy it'; }
     );
   });
 })();
+</script>
 
-// Fig. 01: drafting-plate section of the system, drawn from four layer radii.
+<script>
 (function () {
-  var cx = 260, cy = 262, s = [];
-  var layers = [
-    { r: 222, label: 'Deployment · existing systems' },
-    { r: 168, label: 'Guardrails' },
-    { r: 114, label: 'Provenance', dash: '2 5' },
-    { r: 60,  label: 'Reasoning' }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Header progress line
+  var root = document.documentElement;
+  function prog() { var m = root.scrollHeight - innerHeight; root.style.setProperty('--progress', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0); }
+  addEventListener('scroll', prog, { passive: true }); addEventListener('resize', prog); prog();
+
+  // ---- Fig. I: the N-mark, constructed ----
+  var C = 280, S = 2.9;
+  function fx(x) { return C + (x - 40) * S; } function fy(y) { return C + (y - 44) * S; }
+  function pt(r, d) { var a = (d - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; }
+  function n(v) { return v.toFixed(1); }
+  var o = ['<svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#fff" stroke-width="1">'];
+  // Circle and square
+  o.push('<circle cx="280" cy="280" r="240" stroke-opacity="0.75"/><rect x="92" y="92" width="376" height="376" stroke-opacity="0.45"/>');
+  o.push('<circle cx="280" cy="280" r="186" stroke-opacity="0.5" stroke-dasharray="2 6"/>');
+  o.push('<line x1="280" y1="14" x2="280" y2="546" stroke-opacity="0.3"/><line x1="14" y1="280" x2="546" y2="280" stroke-opacity="0.3"/>');
+  o.push('<line x1="92" y1="92" x2="468" y2="468" stroke-opacity="0.16"/><line x1="468" y1="92" x2="92" y2="468" stroke-opacity="0.16"/>');
+  // Graduated ring with Roman hours
+  o.push('<g class="spin">');
+  for (var i = 0; i < 180; i++) { var d = i * 2, L = i % 15 === 0 ? 12 : i % 5 === 0 ? 7 : 3, a = pt(240, d), b = pt(240 - L, d);
+    o.push('<line x1="' + n(a[0]) + '" y1="' + n(a[1]) + '" x2="' + n(b[0]) + '" y2="' + n(b[1]) + '" stroke-opacity="' + (L > 3 ? 0.9 : 0.45) + '"/>'); }
+  o.push('</g><g class="spin rev" font-family="IM Fell English, Georgia, serif" font-size="13" fill="#fff" stroke="none" text-anchor="middle" fill-opacity="0.85">');
+  ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].forEach(function (t, k) { var p = pt(258, k * 30);
+    o.push('<text x="' + n(p[0]) + '" y="' + n(p[1] + 4) + '" transform="rotate(' + (k * 30) + ' ' + n(p[0]) + ' ' + n(p[1]) + ')">' + t + '</text>'); });
+  o.push('</g>');
+  // Construction lines through the letterform
+  [[12, 0, 12, 88], [60, 0, 60, 88]].forEach(function (l) { o.push('<line x1="' + n(fx(l[0])) + '" y1="60" x2="' + n(fx(l[2])) + '" y2="500" stroke-opacity="0.28" stroke-dasharray="8 4 1 4"/>'); });
+  o.push('<line x1="' + n(fx(-4)) + '" y1="' + n(fy(-4)) + '" x2="' + n(fx(76)) + '" y2="' + n(fy(96)) + '" stroke-opacity="0.28" stroke-dasharray="8 4 1 4"/>');
+  o.push('<line x1="' + n(fx(60)) + '" y1="' + n(fy(12)) + '" x2="' + n(fx(100)) + '" y2="' + n(fy(-16)) + '" stroke-opacity="0.4"/>');
+  // Dimension line under the mark
+  var dy = fy(76) + 44;
+  o.push('<line x1="' + n(fx(12)) + '" y1="' + dy + '" x2="' + n(fx(60)) + '" y2="' + dy + '"/><line x1="' + n(fx(12)) + '" y1="' + (dy - 6) + '" x2="' + n(fx(12)) + '" y2="' + (dy + 6) + '"/><line x1="' + n(fx(60)) + '" y1="' + (dy - 6) + '" x2="' + n(fx(60)) + '" y2="' + (dy + 6) + '"/>');
+  o.push('<text x="280" y="' + (dy + 18) + '" fill="#fff" stroke="none" text-anchor="middle" font-family="Martian Mono, monospace" font-size="9.5" letter-spacing="2">48 U · ONE SPAN</text>');
+  // The mark
+  var g = 'transform="translate(' + n(C - 40 * S) + ' ' + n(C - 44 * S) + ') scale(' + S + ')"';
+  o.push('<g ' + g + '><path class="draw" pathLength="1" d="M 12 76 L 12 16 L 60 76 L 60 12" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>');
+  o.push('<path class="draw d2" pathLength="1" d="M 60 12 L 70 5" stroke="#bfdbfe" stroke-width="5" stroke-linecap="round"/>');
+  o.push('<path d="M 12 76 L 12 16 L 60 76 L 60 12 L 70 5" stroke="#1e3a5f" stroke-width="0.5" stroke-dasharray="2 1.4"/></g>');
+  // Hotspots and annotations
+  var hs = [
+    { k: 'node', x: fx(12), y: fy(16), lx: 150, ly: 120, tx: 40, ty: 110, t: ['node: a source', 'record, cited'] },
+    { k: 'edge', x: fx(40), y: fy(51), lx: 432, ly: 330, tx: 436, ty: 326, t: ['edge: a stated', 'relationship'] },
+    { k: 'arrow', x: fx(70), y: fy(5), lx: 420, ly: 128, tx: 424, ty: 112, t: ['arrow: the', 'measured outcome'] },
+    { k: 'gate', x: fx(60), y: fy(76), lx: 420, ly: 438, tx: 424, ty: 436, t: ['base: your systems,', 'left authoritative'] }
   ];
-  function pt(r, deg) { var a = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
-  function f(n) { return n.toFixed(1); }
-
-  s.push('<svg viewBox="0 0 520 524" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.2">');
-
-  // Construction lines with end ticks
-  [[cx, 6, cx, 518], [6, cy, 514, cy]].forEach(function (l) {
-    s.push('<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '" stroke-opacity="0.35"/>');
+  hs.forEach(function (h) {
+    o.push('<g class="ann" data-k="' + h.k + '"><line x1="' + n(h.x) + '" y1="' + n(h.y) + '" x2="' + h.lx + '" y2="' + h.ly + '" stroke-opacity="0.8"/>');
+    o.push('<text fill="#fff" stroke="none" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="18">' + h.t.map(function (l, i) { return '<tspan x="' + h.tx + '" y="' + (h.ty + i * 20) + '">' + l + '</tspan>'; }).join('') + '</text></g>');
   });
-  [[cx, 14], [cx, 510]].forEach(function (p) { s.push('<line x1="' + (p[0] - 6) + '" y1="' + p[1] + '" x2="' + (p[0] + 6) + '" y2="' + p[1] + '"/>'); });
-  [[14, cy], [506, cy]].forEach(function (p) { s.push('<line x1="' + p[0] + '" y1="' + (p[1] - 6) + '" x2="' + p[0] + '" y2="' + (p[1] + 6) + '"/>'); });
-  [45, 135, 225, 315].forEach(function (d) {
-    var a = pt(60, d), b = pt(244, d);
-    s.push('<line x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '" stroke-opacity="0.18"/>');
+  hs.forEach(function (h) {
+    o.push('<g class="hot" data-k="' + h.k + '" tabindex="0" role="button" aria-label="' + h.t.join(' ') + '"><circle class="halo" cx="' + n(h.x) + '" cy="' + n(h.y) + '" r="20"/><circle cx="' + n(h.x) + '" cy="' + n(h.y) + '" r="6.5" fill="#1e3a5f" stroke="#fff" stroke-width="1.5"/><circle cx="' + n(h.x) + '" cy="' + n(h.y) + '" r="1.8" fill="#fff" stroke="none"/></g>');
   });
+  // Cursor crosshair
+  o.push('<g class="cross" stroke="#bfdbfe" stroke-opacity="0.9"><line id="cx-v" x1="0" y1="20" x2="0" y2="540"/><line id="cx-h" x1="20" y1="0" x2="540" y2="0"/></g></svg>');
+  var plate = document.getElementById('plate'), fig = document.getElementById('plate-fig'), xy = document.getElementById('plate-xy');
+  plate.innerHTML = o.join('');
+  var svg = plate.firstChild, cv = svg.querySelector('#cx-v'), ch = svg.querySelector('#cx-h');
+  function setAnn(k) { svg.querySelectorAll('.ann,.hot').forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-k') === k); }); }
+  setAnn('node');
+  svg.querySelectorAll('.hot').forEach(function (e) {
+    var k = e.getAttribute('data-k');
+    ['pointerenter', 'focus', 'click'].forEach(function (ev) { e.addEventListener(ev, function () { setAnn(k); stopTour(); }); });
+  });
+  var tour = reduce ? null : setInterval(function () { var cur = svg.querySelector('.hot.on'), i = hs.findIndex(function (h) { return h.k === cur.getAttribute('data-k'); }); setAnn(hs[(i + 1) % hs.length].k); }, 3200);
+  function stopTour() { if (tour) { clearInterval(tour); tour = null; } }
+  function pad(v) { return ('000' + Math.round(v)).slice(-3); }
+  svg.addEventListener('pointermove', function (e) {
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 560, y = (e.clientY - r.top) / r.height * 560;
+    cv.setAttribute('x1', x); cv.setAttribute('x2', x); ch.setAttribute('y1', y); ch.setAttribute('y2', y);
+    xy.textContent = 'X ' + pad(x) + ' · Y ' + pad(y); fig.classList.add('live');
+  });
+  svg.addEventListener('pointerleave', function () { fig.classList.remove('live'); });
 
-  // Rotating graduated scale on the outer ring
-  s.push('<g class="spin">');
-  for (var i = 0; i < 120; i++) {
-    var d = i * 3, long = i % 10 === 0, mid = i % 5 === 0;
-    var a = pt(232, d), b = pt(232 + (long ? 12 : mid ? 8 : 4), d);
-    s.push('<line x1="' + f(a[0]) + '" y1="' + f(a[1]) + '" x2="' + f(b[0]) + '" y2="' + f(b[1]) + '" stroke-opacity="' + (long ? 1 : 0.55) + '"/>');
+  // ---- Fig. II: platform layers ----
+  var layers = {
+    surfaces: { r: 150, label: 'SURFACES', title: 'Where a person meets the operation', body: 'Three ways in. A fitter in gloves at a running pump and a reliability engineer reviewing a year of failures were never going to want the same interface.', tags: ['Ask', 'Capture', 'Walk'] },
+    ontology: { r: 102, label: 'ONTOLOGY', title: 'The map that binds the two below', body: 'Every asset a noun, every action a verb. The asset register, drawing set, job cards, procedures and competency records each become a node with its relationships stated, so a question traverses the map and the answer cites the document, revision and signatory behind it.', tags: ['Property graph', 'Provenance on every edge'] },
+    foundations: { r: 54, label: 'FOUNDATIONS', title: 'Your systems stay authoritative', body: 'Data: ERP, document stores, P&IDs and job cards. Models: agents, retrieval and reasoning. NOVACORE does not become the place your truth lives. We operate as a processor on your mandate.', tags: ['One scoped connector per source', 'Replaceable model layer'] }
+  };
+  var order = ['surfaces', 'ontology', 'foundations'], R = ['<svg viewBox="0 0 340 340" xmlns="http://www.w3.org/2000/svg" fill="none">'];
+  R.push('<line x1="170" y1="4" x2="170" y2="336" stroke="currentColor" stroke-opacity="0.3"/><line x1="4" y1="170" x2="336" y2="170" stroke="currentColor" stroke-opacity="0.3"/><circle cx="170" cy="170" r="164" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="1 5"/>');
+  order.forEach(function (k, i) { var L = layers[k], pr = L.r - 15;
+    R.push('<circle class="ring" data-k="' + k + '" cx="170" cy="170" r="' + L.r + '"/>');
+    R.push('<path id="rl' + i + '" d="M' + (170 - pr) + ',170 A' + pr + ',' + pr + ' 0 1 1 ' + (170 + pr) + ',170"/><text class="rlabel" data-k="' + k + '" text-anchor="middle"><textPath href="#rl' + i + '" startOffset="50%">' + L.label + '</textPath></text>'); });
+  R.push('</svg>');
+  var rings = document.getElementById('rings'), panel = document.getElementById('layer-panel'), tabs = [].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+  rings.innerHTML = R.join('');
+  function show(k, focus) {
+    var L = layers[k];
+    panel.innerHTML = '<h3>' + L.title + '</h3><p>' + L.body.replace('&', '&amp;') + '</p><div class="tags mono">' + L.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';
+    tabs.forEach(function (t) { var on = t.getAttribute('data-k') === k; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on) { panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); } });
+    rings.querySelectorAll('.ring,.rlabel').forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-k') === k); });
   }
-  s.push('</g>');
-  s.push('<circle cx="' + cx + '" cy="' + cy + '" r="232" stroke-opacity="0.5"/>');
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-k')); });
+    t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); show(order[(i + d + 3) % 3], true); } });
+  });
+  rings.querySelectorAll('.ring').forEach(function (r) { r.addEventListener('click', function () { show(r.getAttribute('data-k')); }); });
+  show('surfaces');
 
-  // Layer rings with labels set on the arc
-  layers.forEach(function (L, i) {
-    s.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + L.r + '"' + (L.dash ? ' stroke-dasharray="' + L.dash + '"' : '') + (i === 1 ? ' stroke-width="1.5"' : '') + '/>');
-    var pr = L.r - 14;
-    s.push('<path id="arc' + i + '" d="M' + (cx - pr) + ',' + cy + ' A' + pr + ',' + pr + ' 0 1 1 ' + (cx + pr) + ',' + cy + '" stroke="none"/>');
-    s.push('<text fill="currentColor" stroke="none" text-anchor="middle"><textPath href="#arc' + i + '" startOffset="50%">' + L.label.toUpperCase() + '</textPath></text>');
+  // ---- Fig. III: human confirmation gate ----
+  var st = { agent: document.getElementById('st-agent'), gate: document.getElementById('st-gate'), source: document.getElementById('st-source') }, log = document.getElementById('gate-log');
+  function lamp(a, g, s, stop) { st.agent.classList.toggle('lit', a); st.gate.classList.toggle('lit', g); st.source.classList.toggle('lit', s); st.gate.classList.toggle('stop', !!stop); }
+  document.getElementById('gate-sim').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-gate]'); if (!b) return;
+    var act = b.getAttribute('data-gate');
+    if (act === 'approve') { lamp(true, true, true); log.textContent = 'Approved. The write is committed to the source system and logged with who approved it, when, and the record it cites.'; }
+    else if (act === 'reject') { lamp(true, false, false, true); log.textContent = 'Rejected. Nothing is written. The proposal and the rejection are both kept in the audit trail.'; }
+    else { lamp(true, false, false, true); log.textContent = 'Blocked. There is no path around the gate: the agent holds no credential that can write.'; }
   });
 
-  // Three human sign-off gates on the guardrail ring
-  [[128, 'G1'], [232, 'G2'], [308, 'G3']].forEach(function (g) {
-    var p = pt(168, g[0]), q = pt(192, g[0]);
-    s.push('<rect x="' + f(p[0] - 6) + '" y="' + f(p[1] - 6) + '" width="12" height="12" fill="var(--accent)" stroke="var(--paper)" stroke-width="2" transform="rotate(45 ' + f(p[0]) + ' ' + f(p[1]) + ')"/>');
-    s.push('<text x="' + f(q[0]) + '" y="' + f(q[1] + 4) + '" fill="var(--accent)" stroke="none" text-anchor="middle">' + g[1] + '</text>');
-  });
-
-  // Core
-  s.push('<circle cx="' + cx + '" cy="' + cy + '" r="5" fill="var(--accent)" stroke="none"/>');
-  s.push('<circle cx="' + cx + '" cy="' + cy + '" r="14" stroke="var(--accent)"/>');
-  s.push('<text x="' + cx + '" y="' + (cy + 34) + '" fill="currentColor" stroke="none" text-anchor="middle">MODEL</text>');
-  s.push('</svg>');
-  document.getElementById('plate').innerHTML = s.join('');
+  // ---- Fig. IV: review calculator ----
+  var docs = document.getElementById('docs');
+  function f(v) { return v.toLocaleString('en-ZA'); }
+  function calc() {
+    var d = +docs.value;
+    document.getElementById('docs-out').textContent = d;
+    document.getElementById('saved').textContent = f(d * 10) + '–' + f(d * 17) + ' h';
+    document.getElementById('before-h').textContent = f(d * 15) + '–' + f(d * 20) + ' h';
+    document.getElementById('after-h').textContent = f(d * 3) + '–' + f(d * 5) + ' h';
+    document.getElementById('before-bar').style.transform = 'scaleX(1)';
+    document.getElementById('after-bar').style.transform = 'scaleX(' + (4 / 17.5).toFixed(3) + ')';
+  }
+  docs.addEventListener('input', calc); docs.addEventListener('change', calc); calc();
 })();
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
